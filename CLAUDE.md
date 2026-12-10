@@ -29,6 +29,7 @@ Prompt completo: `docs/prompt-sistema.md`. Números e regras do negócio: `docs/
 - `node tests/rodar.js`: todos os testes (rode antes de cada commit).
 - `node dev/servidor-previa.js`: prévia local em http://localhost:8080 (e no celular pela Wi-Fi).
 - `node dev/gerar-ui-lib.js`: atualiza `app/ui/lib.html`.
+- `node dev/gerar-pagina-navegador.js`: gera `saidas/app-navegador.html` (app inteiro num arquivo, dados no navegador) para publicar como página de teste.
 - Apagar `dev/dados-locais.json` volta os dados para o seed.
 
 ## Mapa

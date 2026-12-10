@@ -26,9 +26,9 @@ var app = (function () {
   });
   document.getElementById('folha-fundo').onclick = ui.fecharFolha;
 
-  if (api.modo === 'local') {
+  if (api.modo !== 'google') {
     var selo = document.getElementById('selo-modo');
-    selo.textContent = 'PRÉVIA LOCAL'; selo.hidden = false;
+    selo.textContent = api.modo === 'navegador' ? 'TESTE' : 'PRÉVIA LOCAL'; selo.hidden = false;
   }
 
   var inicial = null;

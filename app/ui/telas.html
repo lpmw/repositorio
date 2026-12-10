@@ -28,7 +28,14 @@ var telasSimples = {
       return '<li><button class="item" ' + (i[3] ? 'data-ir="' + i[0] + '"' : 'disabled style="opacity:.55"') + '>' +
         '<span class="item-texto"><span class="item-titulo">' + i[1] + '</span><span class="item-detalhe" style="display:block">' + i[2] + '</span></span>' +
         (i[3] ? ui.SETA : '') + '</button></li>';
-    }).join('') + '</ul><p class="rodape-info">O Corte aparece aqui quando você ativar a garagem equipada (Estágio 3).</p>';
+    }).join('') + '</ul><p class="rodape-info">O Corte aparece aqui quando você ativar a garagem equipada (Estágio 3).</p>' +
+      (api.modo === 'navegador' ? '<h2>Teste no navegador</h2><div class="cartao" style="padding:16px"><p style="margin-top:0">Os dados deste teste ficam só neste navegador. Recomeçar volta todos os preços e regras para o plano.</p>' +
+        '<button class="botao botao-secundario botao-largo" id="recomecar">Recomeçar os dados de teste</button></div>' : '');
+    var b = alvo.querySelector('#recomecar');
+    if (b) b.onclick = function () {
+      if (b.getAttribute('data-certeza')) { armazem().recomecar(); location.reload(); return; }
+      b.setAttribute('data-certeza', '1'); b.textContent = 'Toque de novo para confirmar'; b.style.borderColor = 'var(--perigo)';
+    };
   }
 };
 </script>
