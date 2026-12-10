@@ -1,6 +1,6 @@
 # Plano consolidado · Wong Cabinets & Closets
 
-Versão 1 · 10/12/2026 · documento de **contexto**. Números e regras oficiais ficam em `docs/plano-negocio.md`; se os dois discordarem, vale o plano-negocio.
+Versão 1.1 · 10/12/2026 · documento de **contexto**. Números e regras oficiais ficam em `docs/plano-negocio.md`; se os dois discordarem, vale o plano-negocio.
 
 ---
 
@@ -23,7 +23,7 @@ Em 2 anos, ser a marcenaria bilíngue de referência em Orlando para **organizar
 | Grandes empresas de closet | Closet Factory, California Closets, Inspired Closets | só por orçamento; o mercado fala em $140–$240/ft para sistemas de parede | Mais barato e mais rápido para reach-in e garagem; contato direto com quem faz |
 | Lojas (kit pronto) | Home Depot, Lowe's, IKEA | só o produto | A Wong instala o kit (Estágio 0) e depois oferece o sob medida |
 
-Fontes e datas: ver seção 14 do plano-negocio. Público forte: famílias de casas com garagem, brasileiros e latinos em Orlando e Kissimmee, quem acabou de se mudar, investidores de casas de aluguel por temporada [E].
+Fontes e datas: ver seção 15 do plano-negocio. Público forte: famílias de casas com garagem, brasileiros e latinos em Orlando e Kissimmee, quem acabou de se mudar, investidores de casas de aluguel por temporada [E].
 
 ## 4. Posicionamento e mensagem
 
@@ -81,6 +81,7 @@ As ferramentas dos Estágios 1 e 2 saem da caixa de reinvestimento (15% do lucro
 
 | Risco | Como reduzir |
 |---|---|
+| Projeto de garagem completo passar de $2.500 | Alerta automático na proposta; confirmar licença antes; nunca dividir o projeto |
 | Fazer serviço que precisa de licença | Seção 12 do plano-negocio; confirmar com advogado/DBPR antes; recusar elétrica e hidráulica |
 | Errar orçamento de projeto sob medida | Começar pelos padrões da tabela; cronômetro e orçado × real em todo projeto; ajustar horas da tabela todo mês |
 | Mais leads do que horas | Subir preço, filtrar por raio e tamanho, lista de espera; só depois aumentar horas |

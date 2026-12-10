@@ -1,6 +1,6 @@
 # Plano de negócio · Wong Cabinets & Closets
 
-Versão 1 · 10/12/2026 · fonte principal do sistema (se discordar do plano-consolidado, vale este)
+Versão 1.1 · 10/12/2026 · fonte principal do sistema (se discordar do plano-consolidado, vale este)
 
 > **Como ler os números.** Todo valor deste plano é **estimativa** até o Lp confirmar. Cada número traz uma marca:
 > - **[F1]…[F12]**: veio de uma fonte de mercado (lista no fim).
@@ -40,10 +40,18 @@ Regras de cada estágio:
 custo_material   = materiais × (1 + consumíveis)
 preço_base       = custo_material × (1 + margem_material) + horas × taxa_hora
 deslocamento     = max(0, milhas_ida − milhas_grátis) × valor_milha
-preço_final      = arredondar_para_cima_5( max(preço_base, mínimo_visita) ) + deslocamento
+subtotal_visita  = soma dos preço_base de todos os itens da mesma visita
+preço_final      = arredondar_para_cima_5( max(subtotal_visita, mínimo_visita) ) + deslocamento
 lucro_bruto      = preço_final − custo_material − deslocamento
-receita_por_hora = (preço_final − custo_material) ÷ horas
+receita_por_hora = (preço_final − custo_material) ÷ (horas + horas_deslocamento)
 ```
+
+Regras da fórmula:
+- O **mínimo de visita vale para a visita inteira**, não para cada item (3 prateleiras S4 = $120 → cobra $125).
+- O deslocamento é cobrado **uma vez por visita**. Projeto com produção + instalação conta só a visita de instalação (a de medição segue a seção 5).
+- Material entra **com o imposto pago na loja** (o custo real da nota).
+- Cada item da tabela abaixo já é um preço_base arredondado; a Calculadora refaz a conta quando o Lp muda medida, material ou horas.
+- Proposta com total **≥ $2.500** mostra alerta (ver seção 12). Nunca dividir um mesmo projeto em propostas menores.
 
 | Parâmetro (aba Regras) | Valor | Marca |
 |---|---|---|
@@ -77,6 +85,8 @@ Cliente compra o produto; o Lp leva ferramenta e mão de obra. Taxa $65/h. Toda 
 | S7 | Instalar armário de garagem pronto (kit), por módulo | 1,5 | $100 | $100–$300 por armário [F8] |
 | S8 | Ajuste de portas, dobradiças e gavetas | por hora | $65/h | [E] |
 
+Preço = horas × $65, arredondado a $5, **exceto S1 e S5, que são preço fixo** (S5 segue o mercado [F7], acima de 1,5 h × $65).
+
 Material comprado pelo Lp para o serviço: entra pela fórmula da seção 3 (custo + 10% + 25%).
 
 ### 4.2 Produtos feitos na garagem (Estágios 1 e 2)
@@ -85,7 +95,9 @@ Medidas padrão; a Calculadora ajusta por medida. Materiais = preço de loja **[
 
 | Código | Produto | Materiais | Custo material (+10%) | Horas | Taxa | Preço | Margem | Receita/h |
 |---|---|---|---|---|---|---|---|---|
+| P1-24 | Prateleira flutuante 24"×10"×1,5" com suporte oculto | $30 | $33,00 | 1,75 | $65 | **$155** | 79% | $70 |
 | P1 | Prateleira flutuante 36"×10"×1,5" com suporte oculto | $40 | $44,00 | 2,0 | $65 | **$185** | 76% | $71 |
+| P1-48 | Prateleira flutuante 48"×10"×1,5" com suporte oculto | $55 | $60,50 | 2,25 | $65 | **$225** | 73% | $73 |
 | P2 | Estante de garagem 8 ft × 24" × 4 níveis (2×4 + compensado) | $190 | $209,00 | 5,0 | $65 | **$590** | 65% | $76 |
 | P3 | Par de prateleiras simples 48" com mão-francesa | $45 | $49,50 | 1,5 | $65 | **$160** | 69% | $74 |
 | G1 | Armário de garagem base 36"L×24"P×34"A, 2 portas | $210 | $231,00 | 7,0 | $75 | **$815** | 72% | $83 |
@@ -94,6 +106,11 @@ Medidas padrão; a Calculadora ajusta por medida. Materiais = preço de loja **[
 | C1 | Closet reach-in 6 ft (torre central 24", 2 cabideiros, prateleira superior) em melamina branca 3/4" | $280 | $308,00 | 11,0 | $75 | **$1.210** | 75% | $82 |
 | C+ | Cada ft a mais de closet | $40 | $44,00 | 1,5 | $75 | **$170** | 74% | $84 |
 | C+ | Gaveta extra (corrediça telescópica) | $35 | $38,50 | 1,25 | $75 | **$145** | 73% | $85 |
+
+Regras de medida:
+- **Armários G1–G3:** largura de 24" a 36" usa o mesmo preço; acima de 36" vira 2 módulos. Profundidade e altura diferentes do padrão: a Calculadora recalcula material e o Lp confirma as horas.
+- **Closet C1:** até 6 ft usa o preço de C1; acima, soma C+ por ft (arredondar para cima ao ft inteiro). Máximo 10 ft para reach-in; acima disso é projeto especial, orçado à parte.
+- **Retirada de closet ou armário antigo:** $65/h, estimar 1 h por 6 ft [E].
 
 Comparação com o mercado:
 - Closet: sistemas de parede custam $140–$240 por ft linear e reach-in $500–$2.500 [F9]; instalação de reach-in em Orlando $1.068–$2.135 [F3]. C1 sai a ~$202/ft: no meio da faixa.
@@ -134,6 +151,17 @@ Motivos de perda: preço · prazo · fora do raio · fora do escopo (elétrica, 
 | Aniversário | revisão/indicação | 12 meses |
 
 Temperatura inicial: **quente** (tem medida/foto e quer em até 30 dias), **morno** (até 90 dias), **frio** (só pesquisando) [E].
+
+### Modelos de mensagem (base para `_compartilhado/modelos`)
+
+| Uso | Inglês | Português |
+|---|---|---|
+| 1ª resposta | Hi {nome}, this is {Lp} from Wong Cabinets & Closets. Thanks for reaching out! Could you send a photo and rough measurements of the space? Projects like this usually run {faixa}. | Oi {nome}, aqui é o {Lp} da Wong Cabinets & Closets. Obrigado pelo contato! Pode mandar uma foto e as medidas aproximadas do espaço? Um projeto assim costuma ficar em {faixa}. |
+| Follow-up da proposta (3/7/10 dias) | Hi {nome}, just checking if you had a chance to look at the proposal. Happy to adjust anything. It's valid until {validade}. | Oi {nome}, conseguiu ver a proposta? Posso ajustar o que precisar. Ela vale até {validade}. |
+| Pedir avaliação (2 dias) | Hi {nome}, hope you're enjoying the new {produto}! If you have a minute, a Google review helps a lot: {link} | Oi {nome}, espero que esteja gostando do novo {produto}! Se puder, uma avaliação no Google ajuda muito: {link} |
+| Porta aberta (arquivar) | No problem, {nome}. Whenever you're ready, just message me here. | Sem problema, {nome}. Quando quiser, é só me chamar aqui. |
+
+O Lp revisa e envia cada mensagem; nada sai sozinho.
 
 ## 7. Condições comerciais
 
@@ -210,6 +238,10 @@ Não é parecer jurídico. **Confirmar com advogado, DBPR e o condado antes de c
 - Imposto sobre vendas e de renda: ver seção 9 [A].
 - Contrato-modelo pendente de revisão por advogado [A].
 
+Regras para o sistema (aba Regras):
+- `alerta_valor_contrato` = $2.500: proposta igual ou acima mostra aviso "confirmar licença antes de fechar".
+- `aviso_licenca` e `aviso_contrato` aparecem em toda proposta.
+
 ## 13. Perguntas abertas para o Lp
 
 1. Experiência prática em marcenaria e montagem (nunca fez / já fez em casa / já trabalhou).
@@ -221,7 +253,15 @@ Não é parecer jurídico. **Confirmar com advogado, DBPR e o condado antes de c
 7. Vai abrir LLC? Já tem seguro?
 8. As taxas de $65/$75 por hora e o mínimo de $125 parecem certos para você?
 
-## 14. Fontes (consultadas em 10/12/2026)
+## 14. Valores iniciais para o seed (abas Preços e Regras)
+
+Resumo do que o sistema carrega na Fase 1. Tudo editável; marca `estimativa = sim` até o Lp confirmar.
+
+**Regras:** consumiveis 0,10 · margem_material 0,25 · taxa_hora_e0_e1 65 · taxa_hora_e2 75 · minimo_visita 125 · fracao_hora 0,25 · milhas_gratis 15 · valor_milha 1,45 · raio_max_mi 30 · arredondar 5 · validade_dias 15 · sinal_pct 0,50 · pagamento_integral_ate 300 · visita_medicao 75 · visita_gratis_acima 800 · alerta_valor_contrato 2500 · imposto_pct 0,25 (a confirmar) · reserva_pct 0,10 · reinvest_pct 0,15 · resposta_meta_h 1 · resposta_max_h 4 · followup_proposta_dias 3,7,10 · posvenda_dias 2,30,365 · arquivar_dias 10 · garantia_produto_meses 12 · garantia_instalacao_dias 90 · sales_tax_pct 0,065 (a confirmar).
+
+**Preços:** códigos S1–S8, P1-24, P1, P1-48, P2, P3, G1, G2, G3, C1, C+ft, C+gaveta, com materiais, horas e taxa das tabelas da seção 4.
+
+## 15. Fontes (consultadas em 10/12/2026)
 
 - [F1] MeetAHandyman, Orlando, $20–$50/h (jan/2026): https://meetahandyman.com/cost/usa/fl/orlando
 - [F2] TaskRabbit Orlando, instalação de prateleira a partir de ~$40/h: https://taskrabbit.com/locations/orlando/shelf-mounting
