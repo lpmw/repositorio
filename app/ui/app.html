@@ -1,0 +1,40 @@
+<script>
+/* Troca de telas e navegação inferior. */
+var app = (function () {
+  var atual = null;
+  var NAV_DE = { config: 'mais', calculadora: 'mais', painel: 'mais' };
+
+  function ir(tela) {
+    atual = tela;
+    var alvo = document.getElementById('conteudo');
+    if (tela === 'config') telaConfig.abrir(alvo);
+    else (telasSimples[tela] || telasSimples.hoje)(alvo);
+    var ativo = NAV_DE[tela] || tela;
+    document.querySelectorAll('.nav-botao').forEach(function (b) {
+      if (b.getAttribute('data-tela') === ativo) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+    window.scrollTo(0, 0);
+    try { sessionStorage.setItem('wong.tela', tela); } catch (e) {}
+  }
+
+  document.querySelectorAll('.nav-botao').forEach(function (b) {
+    b.onclick = function () { ir(b.getAttribute('data-tela')); };
+  });
+  document.getElementById('conteudo').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-ir]');
+    if (b) ir(b.getAttribute('data-ir'));
+  });
+  document.getElementById('folha-fundo').onclick = ui.fecharFolha;
+
+  if (api.modo === 'local') {
+    var selo = document.getElementById('selo-modo');
+    selo.textContent = 'PRÉVIA LOCAL'; selo.hidden = false;
+  }
+
+  var inicial = null;
+  try { inicial = sessionStorage.getItem('wong.tela'); } catch (e) {}
+  ir(inicial || 'hoje');
+
+  return { ir: ir, telaAtual: function () { return atual; } };
+})();
+</script>

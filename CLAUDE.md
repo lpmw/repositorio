@@ -1,0 +1,46 @@
+# Wong Cabinets & Closets · sistema
+
+Marcenaria de 1 pessoa (Lp) em Orlando, FL. Lp fala português, não é programador: explique simples.
+Prompt completo: `docs/prompt-sistema.md`. Números e regras do negócio: `docs/plano-negocio.md` (vale sobre `docs/plano-consolidado.md`).
+
+## Arquitetura (não mudar sem perguntar ao Lp)
+- Dados: planilha Google "Wong CRM" (abas Regras, Preços, Log…). No modo local: `dev/dados-locais.json`.
+- App: Apps Script HtmlService, acesso "somente eu", publicado com clasp a partir de `app/`.
+- Lógica pura em `app/lib/*.js`, testada com Node, roda igual no Apps Script.
+- Ponte com o Claude: copiar/colar JSON com `versao` e `tipo`. Nada de API paga. Tudo gratuito.
+
+## Regras de código
+- `app/lib/`: só funções globais; termina com `if (typeof module !== 'undefined') module.exports = {...}`. Sem require/import.
+- Depois de mudar `app/lib/`, rode `node dev/gerar-ui-lib.js` (a tela usa a cópia `app/ui/lib.html`).
+- `app/server/`: funções públicas devolvem `{ok:true,...}` ou `{ok:false, erro}`; use `protegido_()` (erro vai para a aba Log). Função terminada em `_` é privada.
+- Servidor acessa dados só por `armazem()` (`lerTabela`, `gravarLinha`, `registrarLog`).
+- Tela chama o servidor só por `api.chamar('funcao', ...args)`; nunca `google.script.run` direto.
+- Nada de preço ou regra fixo no código: tudo vem de Regras/Preços. Se faltar número no plano, pergunte ao Lp. Nunca use valor de mercado.
+- Fuso America/New_York; datas ISO; telefone +1XXXXXXXXXX; dinheiro com 2 casas.
+- Links externos com `target="_blank"` (o app roda dentro de um quadro do Google).
+- Tela: botões ≥ 48 px, português, confirmação antes de apagar, Desfazer quando der.
+
+## Princípios
+- A IA prepara, o Lp aprova: nada é enviado a cliente sozinho (wa.me ou rascunho de e-mail).
+- Cliente: só nome, telefone, e-mail, endereço da obra. Nunca documento, cartão, conta. Nada de credencial no Git ou no chat.
+- Sem parecer jurídico/contábil: avisos "[A] confirmar com profissional".
+
+## Comandos
+- `node tests/rodar.js`: todos os testes (rode antes de cada commit).
+- `node dev/servidor-previa.js`: prévia local em http://localhost:8080 (e no celular pela Wi-Fi).
+- `node dev/gerar-ui-lib.js`: atualiza `app/ui/lib.html`.
+- Apagar `dev/dados-locais.json` volta os dados para o seed.
+
+## Mapa
+- `_compartilhado/seed/` Regras e Preços iniciais (seção 14 do plano) · `_compartilhado/modelos/` textos EN/PT
+- `app/appsscript.json` · `app/lib/` lógica pura · `app/server/` funções do servidor · `app/ui/` telas (HTML)
+- `dev/` modo local (servidor-previa, armazem-local, carregar-app, dados-ficticios) · `tests/` testes Node
+- `.claude/skills/` e `.claude/commands/` (Fase 8) · `saidas/` rascunhos (fora do Git)
+
+## Como trabalhar
+- Uma fase por vez; esperar o "ok" do Lp no começo e no fim de cada fase.
+- Fim de fase: testes passando, prévia/versão de teste, roteiro do que tocar no celular, pendências, commit num branch.
+- Pedir confirmação antes de apagar arquivos, commit no master, push, PR, clasp push/deploy.
+
+## Fases
+1 Base local ✅ · 2 Calculadora · 3 Ligação com o Google · 4 CRM · 5 Ficha · 6 Proposta · 7 Financeiro/Painel · 8 Ponte Claude · 9 Corte · 10 Fábrica. Mínimo usável: 1, 2, 3, 4, 6.

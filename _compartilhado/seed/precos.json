@@ -1,0 +1,23 @@
+[
+  {"codigo":"S1","nome":"Visita mínima (até 1,5 h)","categoria":"Serviço","materiais":0,"horas":1.5,"taxa":"taxa_hora_e0_e1","preco_fixo":125,"estimativa":true,"fonte":"[E] [F4]"},
+  {"codigo":"S2","nome":"Hora adicional","categoria":"Serviço","materiais":0,"horas":1,"taxa":"taxa_hora_e0_e1","preco_fixo":null,"estimativa":true,"fonte":"[F1][F2][F3]"},
+  {"codigo":"S3-P","nome":"Montar móvel de caixa pequeno","categoria":"Serviço","materiais":0,"horas":1,"taxa":"taxa_hora_e0_e1","preco_fixo":null,"estimativa":true,"fonte":"[E]"},
+  {"codigo":"S3-M","nome":"Montar móvel de caixa médio","categoria":"Serviço","materiais":0,"horas":2,"taxa":"taxa_hora_e0_e1","preco_fixo":null,"estimativa":true,"fonte":"[E]"},
+  {"codigo":"S3-G","nome":"Montar móvel de caixa grande","categoria":"Serviço","materiais":0,"horas":3,"taxa":"taxa_hora_e0_e1","preco_fixo":null,"estimativa":true,"fonte":"[E]"},
+  {"codigo":"S4","nome":"Instalar prateleira do cliente (cada)","categoria":"Serviço","materiais":0,"horas":0.6,"taxa":"taxa_hora_e0_e1","preco_fixo":null,"estimativa":true,"fonte":"[E] [F6]"},
+  {"codigo":"S5","nome":"Pendurar TV até 65\" (sem fiação na parede)","categoria":"Serviço","materiais":0,"horas":1.5,"taxa":"taxa_hora_e0_e1","preco_fixo":120,"estimativa":true,"fonte":"[F7]"},
+  {"codigo":"S6","nome":"Instalar kit de closet até 8 ft","categoria":"Serviço","materiais":0,"horas":4,"taxa":"taxa_hora_e0_e1","preco_fixo":null,"estimativa":true,"fonte":"[E] [F3]"},
+  {"codigo":"S7","nome":"Instalar armário de garagem pronto (por módulo)","categoria":"Serviço","materiais":0,"horas":1.5,"taxa":"taxa_hora_e0_e1","preco_fixo":null,"estimativa":true,"fonte":"[F8]"},
+  {"codigo":"S8","nome":"Ajuste de portas, dobradiças e gavetas (por hora)","categoria":"Serviço","materiais":0,"horas":1,"taxa":"taxa_hora_e0_e1","preco_fixo":null,"estimativa":true,"fonte":"[E]"},
+  {"codigo":"P1-24","nome":"Prateleira flutuante 24\"×10\"×1,5\"","categoria":"Prateleira","materiais":30,"horas":1.75,"taxa":"taxa_hora_e0_e1","preco_fixo":null,"estimativa":true,"fonte":"[E] loja a confirmar"},
+  {"codigo":"P1","nome":"Prateleira flutuante 36\"×10\"×1,5\"","categoria":"Prateleira","materiais":40,"horas":2,"taxa":"taxa_hora_e0_e1","preco_fixo":null,"estimativa":true,"fonte":"[E] loja a confirmar"},
+  {"codigo":"P1-48","nome":"Prateleira flutuante 48\"×10\"×1,5\"","categoria":"Prateleira","materiais":55,"horas":2.25,"taxa":"taxa_hora_e0_e1","preco_fixo":null,"estimativa":true,"fonte":"[E] loja a confirmar"},
+  {"codigo":"P2","nome":"Estante de garagem 8 ft × 24\" × 4 níveis","categoria":"Prateleira","materiais":190,"horas":5,"taxa":"taxa_hora_e0_e1","preco_fixo":null,"estimativa":true,"fonte":"[E] loja a confirmar"},
+  {"codigo":"P3","nome":"Par de prateleiras 48\" com mão-francesa","categoria":"Prateleira","materiais":45,"horas":1.5,"taxa":"taxa_hora_e0_e1","preco_fixo":null,"estimativa":true,"fonte":"[E] loja a confirmar"},
+  {"codigo":"G1","nome":"Armário de garagem base 36\"×24\"×34\", 2 portas","categoria":"Garagem","materiais":210,"horas":7,"taxa":"taxa_hora_e2","preco_fixo":null,"estimativa":true,"fonte":"[E] loja a confirmar"},
+  {"codigo":"G2","nome":"Armário de garagem suspenso 36\"×12\"×30\", 2 portas","categoria":"Garagem","materiais":130,"horas":5,"taxa":"taxa_hora_e2","preco_fixo":null,"estimativa":true,"fonte":"[E] loja a confirmar"},
+  {"codigo":"G3","nome":"Armário de garagem alto 36\"×24\"×84\", 2 portas","categoria":"Garagem","materiais":310,"horas":10,"taxa":"taxa_hora_e2","preco_fixo":null,"estimativa":true,"fonte":"[E] loja a confirmar"},
+  {"codigo":"C1","nome":"Closet reach-in 6 ft em melamina branca","categoria":"Closet","materiais":280,"horas":11,"taxa":"taxa_hora_e2","preco_fixo":null,"estimativa":true,"fonte":"[E] loja a confirmar"},
+  {"codigo":"C+FT","nome":"Cada ft a mais de closet","categoria":"Closet","materiais":40,"horas":1.5,"taxa":"taxa_hora_e2","preco_fixo":null,"estimativa":true,"fonte":"[E]"},
+  {"codigo":"C+GAV","nome":"Gaveta extra (corrediça telescópica)","categoria":"Closet","materiais":35,"horas":1.25,"taxa":"taxa_hora_e2","preco_fixo":null,"estimativa":true,"fonte":"[E]"}
+]

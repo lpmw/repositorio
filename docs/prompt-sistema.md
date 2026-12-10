@@ -5,7 +5,7 @@ Você é um engenheiro de software sênior, especialista em Google Apps Script e
 
 Leia primeiro `docs/plano-negocio.md` (fonte principal) e `docs/plano-consolidado.md` (contexto; se os dois discordarem, vale o plano-negocio). O que estiver no plano vale mais do que suposições. **Se um desses arquivos não existir, pare e me peça. Se faltar um número no plano, pergunte. Nunca use valor de mercado nem invente preço.**
 
-A pasta `WebApplication1/` e o `teste.txt` são um modelo antigo de 2017. Não use nem apague sem me perguntar.
+O modelo antigo de 2017 (ASP.NET) foi removido em 10/12/2026 a pedido do Lp; continua no histórico do Git e no master.
 
 ## Arquitetura escolhida (não mude sem me perguntar)
 - **Dados:** uma planilha Google "Wong CRM", na conta Gmail do negócio.

@@ -1,0 +1,150 @@
+<style>
+:root {
+  --marca: #1E3A5F;        /* azul-marinho Wong */
+  --marca-escura: #142a46;
+  --destaque: #C8873A;     /* madeira */
+  --fundo: #F4F2EE;
+  --cartao: #FFFFFF;
+  --texto: #14181F;
+  --texto-2: #4A5260;
+  --linha: #DCD8D0;
+  --perigo: #B3261E;
+  --ok: #1E7A46;
+  --estimativa-fundo: #FFF1D6;
+  --estimativa-texto: #7A4A00;
+  --raio: 14px;
+  --nav-altura: 68px;
+  --toque: 48px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--fundo); color: var(--texto);
+  font: 17px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  padding-bottom: calc(var(--nav-altura) + env(safe-area-inset-bottom) + 16px);
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--destaque); outline-offset: 2px; }
+
+/* Topo */
+.topo {
+  position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between;
+  background: var(--marca); color: #fff; padding: 10px 16px; padding-top: calc(10px + env(safe-area-inset-top));
+}
+.marca { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .2px; }
+.marca-w { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--destaque); color: #fff; font-weight: 800; }
+.marca-nome { font-size: 16px; }
+.selo-modo { font-size: 12px; font-weight: 700; background: #FFD27A; color: #3A2600; padding: 3px 8px; border-radius: 99px; }
+
+/* Conteúdo */
+.conteudo { max-width: 960px; margin: 0 auto; padding: 16px; outline: none; }
+h1 { font-size: 26px; line-height: 1.2; margin: 4px 0 14px; }
+h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .6px; color: var(--texto-2); margin: 22px 4px 8px; }
+.sub { color: var(--texto-2); margin: -8px 0 14px; }
+
+/* Cartões e listas */
+.cartao { background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); }
+.lista { list-style: none; margin: 0; padding: 0; }
+.item {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 12px 16px;
+  background: none; border: 0; border-top: 1px solid var(--linha); text-align: left;
+}
+.lista > li:first-child .item { border-top: 0; }
+.item:active { background: #EEF2F7; }
+.item-texto { flex: 1; min-width: 0; }
+.item-titulo { font-weight: 600; }
+.item-detalhe { color: var(--texto-2); font-size: 15px; }
+.item-valor { font-weight: 700; font-size: 18px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.seta { width: 20px; height: 20px; fill: var(--texto-2); flex: none; }
+.codigo { display: inline-block; min-width: 54px; font-weight: 800; color: var(--marca); font-variant-numeric: tabular-nums; }
+
+.etiqueta { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 99px; vertical-align: middle; }
+.etiqueta-estimativa { background: var(--estimativa-fundo); color: var(--estimativa-texto); }
+.etiqueta-confirmado { background: #DFF3E6; color: var(--ok); }
+
+/* Abas (Regras | Preços) */
+.abas { display: flex; gap: 6px; background: #E6E2DA; padding: 4px; border-radius: 12px; margin-bottom: 12px; overflow-x: auto; }
+.aba { flex: 1; min-height: 44px; border: 0; border-radius: 9px; background: none; font-weight: 600; font-size: 15px; color: var(--texto-2); white-space: nowrap; padding: 0 8px; }
+.aba[aria-selected="true"] { background: var(--cartao); color: var(--texto); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+
+.busca { width: 100%; min-height: var(--toque); padding: 10px 14px; border: 1px solid var(--linha); border-radius: 12px; background: var(--cartao); margin-bottom: 8px; }
+
+/* Botões */
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: var(--toque); padding: 0 20px; border-radius: 12px; border: 2px solid transparent; font-weight: 700;
+}
+.botao-principal { background: var(--marca); color: #fff; }
+.botao-principal:active { background: var(--marca-escura); }
+.botao-secundario { background: var(--cartao); border-color: var(--linha); color: var(--texto); }
+.botao-largo { width: 100%; }
+
+/* Estado vazio */
+.vazio { text-align: center; padding: 36px 20px; }
+.vazio svg { width: 56px; height: 56px; fill: var(--destaque); }
+.vazio p { color: var(--texto-2); max-width: 420px; margin: 8px auto 0; }
+
+/* Navegação inferior */
+.nav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; justify-content: center;
+  background: var(--cartao); border-top: 1px solid var(--linha); padding-bottom: env(safe-area-inset-bottom);
+}
+.nav-botao {
+  flex: 1; max-width: 160px; height: var(--nav-altura); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  border: 0; background: none; color: var(--texto-2); font-size: 13px; font-weight: 600;
+}
+.nav-botao svg { width: 26px; height: 26px; fill: currentColor; }
+.nav-botao[aria-current="page"] { color: var(--marca); }
+.nav-botao[aria-current="page"] svg { fill: var(--destaque); }
+.nav-novo svg { background: var(--marca); fill: #fff !important; border-radius: 10px; width: 34px; height: 30px; padding: 3px 7px; }
+
+/* Folha de edição (sobe de baixo) */
+.folha-fundo { position: fixed; inset: 0; background: rgba(10,15,25,.45); z-index: 20; }
+.folha {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; max-height: 92vh; overflow-y: auto;
+  background: var(--cartao); border-radius: 20px 20px 0 0; padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+  max-width: 640px; margin: 0 auto; box-shadow: 0 -6px 24px rgba(0,0,0,.2);
+}
+.folha h3 { margin: 0 0 4px; font-size: 21px; }
+.campo { display: block; margin: 16px 0; }
+.campo-rotulo { display: block; font-weight: 700; margin-bottom: 6px; }
+.campo-entrada { position: relative; display: flex; align-items: center; }
+.campo-entrada input {
+  width: 100%; min-height: 56px; padding: 12px 14px; font-size: 22px; font-weight: 700;
+  border: 2px solid var(--linha); border-radius: 12px; background: #fff; font-variant-numeric: tabular-nums;
+}
+.campo-entrada input:focus { border-color: var(--marca); outline: none; }
+.campo-entrada.com-prefixo input { padding-left: 34px; }
+.campo-entrada.com-sufixo input { padding-right: 44px; }
+.campo-prefixo, .campo-sufixo { position: absolute; font-size: 20px; font-weight: 700; color: var(--texto-2); pointer-events: none; }
+.campo-prefixo { left: 14px; } .campo-sufixo { right: 14px; }
+.campo-dica { color: var(--texto-2); font-size: 14px; margin-top: 6px; }
+.campo-erro { color: var(--perigo); font-weight: 700; font-size: 15px; margin-top: 6px; }
+.campo-entrada.invalido input { border-color: var(--perigo); }
+.marcar { display: flex; align-items: center; gap: 12px; min-height: var(--toque); font-weight: 600; }
+.marcar input { width: 26px; height: 26px; accent-color: var(--ok); }
+.folha-botoes { display: flex; gap: 10px; margin-top: 18px; }
+.folha-botoes .botao { flex: 1; }
+.fonte { font-size: 14px; color: var(--texto-2); background: var(--fundo); border-radius: 10px; padding: 8px 12px; }
+
+/* Aviso com Desfazer */
+.aviso {
+  position: fixed; left: 12px; right: 12px; bottom: calc(var(--nav-altura) + env(safe-area-inset-bottom) + 12px); z-index: 30;
+  max-width: 560px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: #1D232D; color: #fff; padding: 10px 10px 10px 16px; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,.3);
+}
+.aviso.erro { background: var(--perigo); }
+.aviso button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: rgba(255,255,255,.15); color: #FFD27A; font-weight: 800; }
+
+.carregando { color: var(--texto-2); padding: 24px; text-align: center; }
+.rodape-info { color: var(--texto-2); font-size: 13px; text-align: center; margin-top: 18px; }
+
+/* PC: mesmas telas, mais largas */
+@media (min-width: 900px) {
+  .grade-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .grade-2 h2:first-child { margin-top: 0; }
+  .marca-nome { font-size: 18px; }
+}
+</style>
