@@ -91,7 +91,7 @@ api = { cache: api.cache, modo: 'navegador', chamar: function (nome) {
   const fimApi = html.indexOf('</script>', i) + '</script>'.length;
   html = html.slice(0, i) + armazemNavegador + '\n' + html.slice(i, fimApi) + '\n' + apiNavegador + html.slice(fimApi);
   html = html.replace('<title>Wong Cabinets &amp; Closets</title>',
-    '<title>Wong Cabinets &amp; Closets</title>\n  <meta name="claude:search" content="App de gestão de uma marcenaria, em português, para celular e PC. Tem navegação inferior com Hoje, Funil, Novo, Financeiro e Mais, e uma tela de Configurações para editar preços e regras com etiqueta de estimativa e botão Desfazer. Visual azul-marinho com destaque cor de madeira.">');
+    '<title>Wong Cabinets &amp; Closets</title>\n  <meta name="claude:search" content="App de gestão de uma marcenaria, em português, para celular e PC. Tem navegação inferior com Hoje, Funil, Novo, Financeiro e Mais, uma tela de Configurações para editar preços e regras com etiqueta de estimativa e botão Desfazer, e Ferramentas com faixa de preço rápida, proposta com 3 opções, pós-venda, rota do dia e cópia de segurança. Visual azul-marinho com destaque cor de madeira.">');
   return html;
 }
 
