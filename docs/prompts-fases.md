@@ -27,6 +27,7 @@ Mínimo usável = ordens 0 a 6 (~6–7 h suas, ~30–40 h do Claude).
 ---
 
 ## Ordem 0 · Ajustes
+Já feito na versão final de 13/12: item 1 (lerNumero com milhar, testado). Falta só o 2 e o 3.
 ```
 Fase de Ajustes. Leia CLAUDE.md e a seção 3 da revisão.
 1. lerNumero (app/lib/validacao.js): um só separador seguido de exatamente 3 dígitos é milhar ("1.180", "1,180", "$1,210" = 1180, 1210); 1 ou 2 dígitos depois é decimal ("1,45" = 1.45). Testes para os 6 casos.
