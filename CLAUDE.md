@@ -36,7 +36,8 @@ Prompt completo: `docs/prompt-sistema.md`. Números e regras do negócio: `docs/
 - `_compartilhado/seed/` Regras e Preços iniciais (seção 14 do plano) · `_compartilhado/modelos/` textos EN/PT
 - `app/appsscript.json` · `app/lib/` lógica pura · `app/server/` funções do servidor · `app/ui/` telas (HTML)
 - `dev/` modo local (servidor-previa, armazem-local, carregar-app, dados-ficticios) · `tests/` testes Node
-- `.claude/skills/` e `.claude/commands/` (Fase 8) · `saidas/` rascunhos (fora do Git)
+- `.claude/skills/` (6 skills) e `.claude/commands/` (/lead, /post, /semana, /proxima-fase, /nova-automacao) · `saidas/` rascunhos (fora do Git)
+- `docs/prompts-fases.md` prompt de cada fase (ordem nova) · `docs/formato-json.md` ponte com o Claude · `docs/usar-claude.md` guia do Lp
 
 ## Como trabalhar
 - Uma fase por vez; esperar o "ok" do Lp no começo e no fim de cada fase.
