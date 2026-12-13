@@ -8,8 +8,9 @@ var app = (function () {
     atual = tela;
     var alvo = document.getElementById('conteudo');
     if (tela === 'config') telaConfig.abrir(alvo);
+    else if (telaFerramentas.tem(tela)) telaFerramentas.abrir(tela, alvo);
     else (telasSimples[tela] || telasSimples.hoje)(alvo);
-    var ativo = NAV_DE[tela] || tela;
+    var ativo = NAV_DE[tela] || (telaFerramentas.tem(tela) ? 'mais' : tela);
     document.querySelectorAll('.nav-botao').forEach(function (b) {
       if (b.getAttribute('data-tela') === ativo) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });

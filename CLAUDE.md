@@ -35,8 +35,9 @@ Prompt completo: `docs/prompt-sistema.md`. Números e regras do negócio: `docs/
 - Apagar `dev/dados-locais.json` volta os dados para o seed.
 
 ## Mapa
-- `_compartilhado/seed/` Regras e Preços iniciais (seção 14 do plano) · `_compartilhado/modelos/` textos EN/PT
+- `_compartilhado/seed/` Regras, Preços e Mensagens iniciais (seção 14 do plano) · `_compartilhado/modelos/` textos EN/PT
 - `app/appsscript.json` · `app/lib/` lógica pura · `app/server/` funções do servidor · `app/ui/` telas (HTML)
+- Funções extras em Mais → Ferramentas: ver `docs/funcoes-novas.md`
 - `dev/` modo local (servidor-previa, armazem-local, carregar-app, dados-ficticios) · `tests/` testes Node
 - `.claude/skills/` (6 skills) e `.claude/commands/` (/lead, /post, /semana, /proxima-fase, /nova-automacao) · `saidas/` rascunhos (fora do Git)
 - `docs/prompts-fases.md` prompt de cada fase (ordem nova) · `docs/formato-json.md` ponte com o Claude · `docs/usar-claude.md` guia do Lp

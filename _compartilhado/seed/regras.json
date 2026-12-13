@@ -25,5 +25,11 @@
   {"chave":"resposta_max_h","valor":4,"tipo":"numero","grupo":"Funil","descricao":"Passou disto fica vermelho (horas)","estimativa":true,"fonte":"plano-negocio 6"},
   {"chave":"followup_proposta_dias","valor":"3,7,10","tipo":"lista","grupo":"Funil","descricao":"Follow-ups depois da proposta (dias)","estimativa":true,"fonte":"plano-negocio 6"},
   {"chave":"posvenda_dias","valor":"2,30,365","tipo":"lista","grupo":"Funil","descricao":"Contatos depois da entrega (dias)","estimativa":true,"fonte":"plano-negocio 6"},
-  {"chave":"arquivar_dias","valor":10,"tipo":"numero","grupo":"Funil","descricao":"Arquivar lead parado há (dias)","estimativa":true,"fonte":"plano-negocio 6"}
+  {"chave":"arquivar_dias","valor":10,"tipo":"numero","grupo":"Funil","descricao":"Arquivar lead parado há (dias)","estimativa":true,"fonte":"plano-negocio 6"},
+  {"chave":"faixa_folga_pct","valor":0.20,"tipo":"pct","grupo":"Preço","descricao":"Faixa rápida: quanto o valor de cima passa o de baixo","estimativa":true,"fonte":"[E] função nova 13/12"},
+  {"chave":"opcao_basica_pct","valor":0.20,"tipo":"pct","grupo":"Proposta","descricao":"Proposta com 3 opções: Básica fica este % abaixo","estimativa":true,"fonte":"[E] função nova 13/12"},
+  {"chave":"opcao_premium_pct","valor":0.30,"tipo":"pct","grupo":"Proposta","descricao":"Proposta com 3 opções: Premium fica este % acima","estimativa":true,"fonte":"[E] função nova 13/12"},
+  {"chave":"nome_assinatura","valor":"Lp","tipo":"texto","grupo":"Funil","descricao":"Seu nome nas mensagens ao cliente","estimativa":true,"fonte":"plano-negocio 6"},
+  {"chave":"link_avaliacao","valor":"pendente","tipo":"texto","grupo":"Funil","descricao":"Link de avaliação do Google (cole quando criar o perfil)","estimativa":true,"fonte":"plano-negocio 6"},
+  {"chave":"copias_manter","valor":8,"tipo":"numero","grupo":"Segurança","descricao":"Cópias semanais da planilha que ficam guardadas","estimativa":true,"fonte":"[E] função nova 13/12"}
 ]

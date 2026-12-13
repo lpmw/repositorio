@@ -1,5 +1,247 @@
 <!-- GERADO por dev/gerar-ui-lib.js a partir de app/lib/. Não edite aqui. -->
 <script>
+/* ---- lib/copias.js ---- */
+/**
+ * copias.js — regras da cópia de segurança semanal (nome da cópia e quais apagar).
+ */
+
+/** "Wong CRM - cópia 2026-12-13" (data no fuso de Orlando, passada pronta pelo servidor). */
+function nomeCopia(dataIso) {
+  return 'Wong CRM - cópia ' + String(dataIso).slice(0, 10);
+}
+
+/** Recebe [{id, criadaEm}] e devolve as mais antigas que passam do limite "manter". */
+function copiasParaApagar(copias, manter) {
+  manter = Math.max(1, Math.floor(Number(manter) || 0));
+  var ordenadas = (copias || []).slice().sort(function (a, b) { return a.criadaEm < b.criadaEm ? 1 : a.criadaEm > b.criadaEm ? -1 : 0; });
+  return ordenadas.slice(manter);
+}
+
+if (typeof module !== 'undefined') module.exports = { nomeCopia: nomeCopia, copiasParaApagar: copiasParaApagar };
+
+</script>
+<script>
+/* ---- lib/faixa.js ---- */
+/**
+ * faixa.js — faixa de preço rápida ("entre $X e $Y") para responder um lead antes da visita.
+ * Usa a fórmula da seção 3 do plano-negocio (sem deslocamento) e a folga da regra faixa_folga_pct.
+ * Todos os números vêm de Regras e Preços.
+ */
+
+/** Arredonda para cima no múltiplo da regra "arredondar" (ex.: 5). */
+function arredondarParaCima(valor, multiplo) {
+  if (!multiplo) return Math.round(valor * 100) / 100;
+  return Math.ceil(Math.round(valor * 10000) / 10000 / multiplo) * multiplo;
+}
+
+/** preço_base de 1 unidade do item: preço fixo, ou material com consumíveis e margem + horas × taxa. */
+function faixaPrecoItem(preco, regras) {
+  if (preco.preco_fixo !== null && preco.preco_fixo !== undefined && preco.preco_fixo !== '') return Number(preco.preco_fixo);
+  var material = Number(preco.materiais || 0) * (1 + Number(valorDaRegra(regras, 'consumiveis')));
+  return material * (1 + Number(valorDaRegra(regras, 'margem_material'))) + Number(preco.horas) * Number(valorDaRegra(regras, preco.taxa));
+}
+
+/**
+ * itens: [{codigo, qtd}]. Devolve { ok, minimo, maximo, texto, linhas, usouMinimoVisita, temEstimativa }.
+ * O mínimo de visita vale para a visita inteira; o máximo soma a folga.
+ */
+function faixaRapida(itens, regras, precos) {
+  var linhas = [], subtotal = 0, temEstimativa = false;
+  for (var i = 0; i < (itens || []).length; i++) {
+    var it = itens[i], qtd = Number(it.qtd);
+    if (!(qtd > 0)) continue;
+    var p = null;
+    for (var j = 0; j < precos.length; j++) if (precos[j].codigo === it.codigo) p = precos[j];
+    if (!p) return { ok: false, erro: 'Código não encontrado: ' + it.codigo };
+    var unit = faixaPrecoItem(p, regras);
+    linhas.push({ codigo: p.codigo, nome: p.nome, qtd: qtd, unitario: Math.round(unit * 100) / 100, total: Math.round(unit * qtd * 100) / 100 });
+    subtotal += unit * qtd;
+    if (p.estimativa) temEstimativa = true;
+  }
+  if (!linhas.length) return { ok: false, erro: 'Escolha pelo menos um item com quantidade.' };
+
+  var multiplo = Number(valorDaRegra(regras, 'arredondar'));
+  var minimoVisita = Number(valorDaRegra(regras, 'minimo_visita'));
+  var folga = Number(valorDaRegra(regras, 'faixa_folga_pct'));
+  var usouMinimo = subtotal < minimoVisita;
+  var minimo = arredondarParaCima(Math.max(subtotal, minimoVisita), multiplo);
+  var maximo = arredondarParaCima(minimo * (1 + folga), multiplo);
+  ['consumiveis', 'margem_material', 'arredondar', 'minimo_visita', 'faixa_folga_pct'].forEach(function (c) {
+    for (var k = 0; k < regras.length; k++) if (regras[k].chave === c && regras[k].estimativa) temEstimativa = true;
+  });
+  return { ok: true, minimo: minimo, maximo: maximo, texto: textoFaixa(minimo, maximo), linhas: linhas,
+    subtotal: Math.round(subtotal * 100) / 100, usouMinimoVisita: usouMinimo, temEstimativa: temEstimativa };
+}
+
+/** "$450–$540" (formato americano, para a mensagem ao cliente). */
+function textoFaixa(minimo, maximo) {
+  function us(n) { return '$' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  return minimo === maximo ? us(minimo) : us(minimo) + '–' + us(maximo);
+}
+
+if (typeof module !== 'undefined') {
+  module.exports = { arredondarParaCima: arredondarParaCima, faixaPrecoItem: faixaPrecoItem, faixaRapida: faixaRapida, textoFaixa: textoFaixa };
+}
+
+</script>
+<script>
+/* ---- lib/mensagens.js ---- */
+/**
+ * mensagens.js — preenche os modelos de mensagem (aba Mensagens) e monta links.
+ * Nada é enviado sozinho: o link wa.me abre o WhatsApp com o texto pronto e o Lp aperta enviar.
+ */
+
+/** Troca {nome}, {faixa}... pelo valor. Campo sem valor fica como está, para o Lp ver o que falta. */
+function preencherModelo(texto, dados) {
+  dados = dados || {};
+  return String(texto == null ? '' : texto).replace(/\{([a-zA-Z_]+)\}/g, function (inteiro, campo) {
+    var v = dados[campo];
+    return v === undefined || v === null || v === '' ? inteiro : String(v);
+  });
+}
+
+/** Lista os campos {x} que ainda não foram preenchidos. */
+function camposFaltando(texto) {
+  var achados = String(texto || '').match(/\{[a-zA-Z_]+\}/g) || [];
+  return achados.filter(function (c, i) { return achados.indexOf(c) === i; });
+}
+
+/** Acha o modelo pelo uso e devolve o texto no idioma ('en' ou 'pt'). */
+function textoDoModelo(modelos, uso, idioma) {
+  for (var i = 0; i < (modelos || []).length; i++) {
+    if (modelos[i].uso === uso) return idioma === 'en' ? modelos[i].en : modelos[i].pt;
+  }
+  return null;
+}
+
+/** Telefone guardado como +1XXXXXXXXXX. Aceita "(407) 555-0123", "4075550123", "+1 407...". */
+function normalizarTelefone(texto) {
+  var d = String(texto == null ? '' : texto).replace(/\D/g, '');
+  if (d.length === 10) d = '1' + d;
+  if (d.length !== 11 || d.charAt(0) !== '1') return null;
+  return '+' + d;
+}
+
+/** Link do WhatsApp com a mensagem pronta. Sem telefone, abre o WhatsApp para escolher o contato. */
+function linkWhatsApp(telefone, texto) {
+  var tel = normalizarTelefone(telefone);
+  var base = tel ? 'https://wa.me/' + tel.slice(1) : 'https://wa.me/';
+  return base + '?text=' + encodeURIComponent(String(texto || ''));
+}
+
+/** Valor de uma regra pela chave; joga erro claro se faltar (o servidor mostra a mensagem). */
+function valorDaRegra(regras, chave) {
+  for (var i = 0; i < (regras || []).length; i++) if (regras[i].chave === chave) return regras[i].valor;
+  throw new Error('Falta a regra "' + chave + '" em Configurações.');
+}
+
+if (typeof module !== 'undefined') {
+  module.exports = { preencherModelo: preencherModelo, camposFaltando: camposFaltando, textoDoModelo: textoDoModelo,
+    normalizarTelefone: normalizarTelefone, linkWhatsApp: linkWhatsApp, valorDaRegra: valorDaRegra };
+}
+
+</script>
+<script>
+/* ---- lib/opcoes.js ---- */
+/**
+ * opcoes.js — proposta com 3 opções (Básica, Melhor, Premium).
+ * O preço calculado é a opção do meio. As outras usam as porcentagens da aba Regras.
+ */
+
+function tresOpcoes(precoMeio, regras) {
+  var meio = Number(precoMeio);
+  if (!(meio > 0)) return { ok: false, erro: 'Informe o preço da opção do meio (maior que zero).' };
+  var multiplo = Number(valorDaRegra(regras, 'arredondar'));
+  var minimoVisita = Number(valorDaRegra(regras, 'minimo_visita'));
+  var menos = Number(valorDaRegra(regras, 'opcao_basica_pct'));
+  var mais = Number(valorDaRegra(regras, 'opcao_premium_pct'));
+  var alerta = Number(valorDaRegra(regras, 'alerta_valor_contrato'));
+
+  var melhor = arredondarParaCima(Math.max(meio, minimoVisita), multiplo);
+  var basica = arredondarParaCima(Math.max(melhor * (1 - menos), minimoVisita), multiplo);
+  var premium = arredondarParaCima(melhor * (1 + mais), multiplo);
+  var opcoes = [
+    { uso: 'opcao_basica', preco: basica },
+    { uso: 'opcao_melhor', preco: melhor, recomendada: true },
+    { uso: 'opcao_premium', preco: premium }
+  ];
+  opcoes.forEach(function (o) { o.alertaLicenca = o.preco >= alerta; });
+  return { ok: true, opcoes: opcoes, algumaComAlerta: premium >= alerta };
+}
+
+if (typeof module !== 'undefined') module.exports = { tresOpcoes: tresOpcoes };
+
+</script>
+<script>
+/* ---- lib/posvenda.js ---- */
+/**
+ * posvenda.js — agenda do pós-venda a partir da data da instalação.
+ * Dias vêm da regra posvenda_dias (plano: 2, 30, 365). O 1º contato pede avaliação no Google,
+ * o último é a revisão de aniversário (com pedido de indicação) e os do meio checam o uso.
+ */
+
+/** Soma dias a uma data 'AAAA-MM-DD' sem depender do fuso do computador. */
+function somarDias(dataIso, dias) {
+  var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(dataIso || ''));
+  if (!m) return null;
+  var d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]) + Number(dias)));
+  return d.toISOString().slice(0, 10);
+}
+
+/** Devolve [{ dias, data, uso }] em ordem. uso: avaliacao | checar_uso | revisao. */
+function agendaPosVenda(dataInstalacao, regras) {
+  if (!somarDias(dataInstalacao, 0)) return { ok: false, erro: 'Data da instalação inválida. Use o formato 2026-12-31.' };
+  var dias = String(valorDaRegra(regras, 'posvenda_dias')).split(',').map(Number)
+    .filter(function (n) { return n >= 0; }).sort(function (a, b) { return a - b; });
+  if (!dias.length) return { ok: false, erro: 'A regra de pós-venda está sem dias.' };
+  var itens = dias.map(function (n, i) {
+    var uso = i === 0 ? 'avaliacao' : (i === dias.length - 1 && dias.length > 2 ? 'revisao' : 'checar_uso');
+    return { dias: n, data: somarDias(dataInstalacao, n), uso: uso };
+  });
+  return { ok: true, itens: itens };
+}
+
+/** Itens da agenda que vencem até a data de hoje e ainda não foram feitos. */
+function posVendaPendente(agenda, hojeIso, feitos) {
+  feitos = feitos || [];
+  return (agenda || []).filter(function (i) { return i.data <= hojeIso && feitos.indexOf(i.uso + ':' + i.data) === -1; });
+}
+
+if (typeof module !== 'undefined') {
+  module.exports = { somarDias: somarDias, agendaPosVenda: agendaPosVenda, posVendaPendente: posVendaPendente };
+}
+
+</script>
+<script>
+/* ---- lib/rota.js ---- */
+/**
+ * rota.js — link do Google Maps com as visitas do dia (várias paradas).
+ * As paradas seguem a ordem dada (horário das visitas). Sem ponto de partida, o Maps usa onde você está.
+ */
+
+var ROTA_MAX_PARADAS = 10; // destino + até 9 paradas, limite do link do Google Maps
+
+function linkRotaDoDia(partida, enderecos) {
+  var lista = (enderecos || []).map(function (e) { return String(e || '').trim(); }).filter(function (e) { return e; });
+  if (!lista.length) return { ok: false, erro: 'Escreva pelo menos um endereço.' };
+  var avisos = [];
+  if (lista.length > ROTA_MAX_PARADAS) {
+    avisos.push('O Google Maps aceita até ' + ROTA_MAX_PARADAS + ' endereços num link. Ficaram de fora: ' + lista.slice(ROTA_MAX_PARADAS).join('; ') + '.');
+    lista = lista.slice(0, ROTA_MAX_PARADAS);
+  }
+  if (lista.length > 4) avisos.push('No celular, o app do Maps pode mostrar só algumas paradas. Se faltar alguma, abra no navegador.');
+  var url = 'https://www.google.com/maps/dir/?api=1&travelmode=driving';
+  var p = String(partida || '').trim();
+  if (p) url += '&origin=' + encodeURIComponent(p);
+  url += '&destination=' + encodeURIComponent(lista[lista.length - 1]);
+  if (lista.length > 1) url += '&waypoints=' + encodeURIComponent(lista.slice(0, -1).join('|'));
+  return { ok: true, url: url, paradas: lista, avisos: avisos };
+}
+
+if (typeof module !== 'undefined') module.exports = { linkRotaDoDia: linkRotaDoDia, ROTA_MAX_PARADAS: ROTA_MAX_PARADAS };
+
+</script>
+<script>
 /* ---- lib/validacao.js ---- */
 /**
  * validacao.js — converte e confere o que o Lp digita nas telas.

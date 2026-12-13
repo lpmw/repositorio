@@ -17,3 +17,6 @@ dev/dados-locais.json
 .DS_Store
 Thumbs.db
 node_modules/
+
+# Cópias de segurança do modo local
+dev/copias/
