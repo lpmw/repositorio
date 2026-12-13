@@ -8,7 +8,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { criarArmazemLocal } = require('./armazem-local');
-const { carregarApp, podeChamar, APP } = require('./carregar-app');
+const { carregarApp, podeChamar, assinaturaApp, APP } = require('./carregar-app');
 
 const PORTA = Number(process.env.PORTA) || 8080;
 
@@ -24,21 +24,30 @@ function responder(res, status, tipo, corpo) {
 }
 
 function criarServidor(armazem) {
-  return http.createServer((req, res) => tratar(armazem, req, res));
+  // Recarrega o código só quando algum arquivo de app/lib ou app/server mudou:
+  // editou o arquivo, já vale, sem recompilar tudo a cada toque na tela.
+  let app = null, assinatura = '';
+  const obterApp = () => {
+    const agora = assinaturaApp();
+    if (!app || agora !== assinatura) { app = carregarApp(armazem); assinatura = agora; }
+    return app;
+  };
+  return http.createServer((req, res) => tratar(obterApp, req, res));
 }
 
-function tratar(armazem, req, res) {
+function tratar(obterApp, req, res) {
   try {
     if (req.method === 'GET' && (req.url === '/' || req.url.startsWith('/?'))) {
       return responder(res, 200, 'text/html', montarPagina());
     }
     const m = req.url.match(/^\/api\/([A-Za-z0-9]+)$/);
     if (req.method === 'POST' && m) {
-      let corpo = '';
-      req.on('data', c => { corpo += c; if (corpo.length > 1e6) req.destroy(); });
+      // junta os pedaços como bytes: letras como "ç" e "ã" podem vir cortadas ao meio entre dois pedaços
+      const pedacos = []; let tamanho = 0;
+      req.on('data', c => { pedacos.push(c); tamanho += c.length; if (tamanho > 1e6) req.destroy(); });
       req.on('end', () => {
-        // recarrega o código a cada chamada: editou o arquivo, já vale
-        const app = carregarApp(armazem);
+        const corpo = Buffer.concat(pedacos).toString('utf8');
+        const app = obterApp();
         if (!podeChamar(app, m[1])) return responder(res, 404, 'application/json', JSON.stringify({ erroServidor: 'Função não existe: ' + m[1] }));
         let args = [];
         try { args = corpo ? JSON.parse(corpo) : []; } catch (e) { return responder(res, 400, 'application/json', JSON.stringify({ erroServidor: 'JSON inválido' })); }

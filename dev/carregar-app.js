@@ -23,9 +23,15 @@ function carregarApp(armazem) {
   return contexto;
 }
 
+/** Muda quando algum .js de app/lib ou app/server é editado, criado ou apagado. */
+function assinaturaApp() {
+  return [...listarJs('lib'), ...listarJs('server')]
+    .map(f => f + ':' + fs.statSync(f).mtimeMs).join('|');
+}
+
 /** Igual ao google.script.run: só funções públicas (sem _ no fim) podem ser chamadas. */
 function podeChamar(contexto, nome) {
   return /^[a-zA-Z][a-zA-Z0-9]*$/.test(nome) && typeof contexto[nome] === 'function' && !['doGet', 'incluir', 'armazem'].includes(nome);
 }
 
-module.exports = { carregarApp, podeChamar, APP };
+module.exports = { carregarApp, podeChamar, assinaturaApp, APP };

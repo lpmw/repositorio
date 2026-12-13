@@ -11,19 +11,28 @@ const RAIZ = path.join(__dirname, '..');
 function criarArmazemLocal(arquivo) {
   arquivo = arquivo || path.join(__dirname, 'dados-locais.json');
 
+  // Guarda o arquivo já lido na memória e só lê de novo se ele mudou
+  // (por exemplo, se o Lp editar dev/dados-locais.json no Bloco de Notas).
+  let memoria = null, marca = '';
+  const marcaDoArquivo = () => { const s = fs.statSync(arquivo); return s.mtimeMs + ':' + s.size; };
+
   function ler() {
     if (!fs.existsSync(arquivo)) {
-      const inicial = dadosIniciais();
-      gravar(inicial);
-      return inicial;
+      gravar(dadosIniciais());
+    } else if (!memoria || marcaDoArquivo() !== marca) {
+      memoria = JSON.parse(fs.readFileSync(arquivo, 'utf8'));
+      marca = marcaDoArquivo();
     }
-    return JSON.parse(fs.readFileSync(arquivo, 'utf8'));
+    // cópia: quem lê não muda a memória sem querer
+    return JSON.parse(JSON.stringify(memoria));
   }
 
   function gravar(dados) {
     const tmp = arquivo + '.tmp';
     fs.writeFileSync(tmp, JSON.stringify(dados, null, 2) + '\n');
     fs.renameSync(tmp, arquivo); // grava inteiro ou não grava
+    memoria = JSON.parse(JSON.stringify(dados));
+    marca = marcaDoArquivo();
   }
 
   return {
