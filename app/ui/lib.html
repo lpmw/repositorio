@@ -10,7 +10,9 @@
 function lerNumero(texto) {
   if (typeof texto === 'number') return isFinite(texto) ? texto : null;
   if (texto === null || texto === undefined) return null;
-  var s = String(texto).trim().replace(/[$\s]/g, '').replace('%', '');
+  var s = String(texto).trim();
+  if (/\d\s+\d/.test(s)) return null; // "5 6": dois números, não um
+  s = s.replace(/[$\s]/g, '').replace('%', '');
   if (s === '') return null;
   // "1.450,00" ou "1,450.00": o último separador é o decimal
   var ultVirg = s.lastIndexOf(','), ultPonto = s.lastIndexOf('.');
@@ -19,8 +21,15 @@ function lerNumero(texto) {
     var mil = dec === ',' ? '.' : ',';
     s = s.split(mil).join('').replace(dec, '.');
   } else if (ultVirg > -1) {
-    s = s.replace(',', '.');
+    // "2,000,000": vírgula repetida só pode ser milhar (grupos de 3)
+    if (s.indexOf(',') === ultVirg) s = s.replace(',', '.');
+    else if (/^-?\d{1,3}(,\d{3})+$/.test(s)) s = s.split(',').join('');
+    else return null;
+  } else if (ultPonto > -1 && s.indexOf('.') !== ultPonto) {
+    if (!/^-?\d{1,3}(\.\d{3})+$/.test(s)) return null;
+    s = s.split('.').join(''); // "2.000.000"
   }
+  s = s.replace(/^(-?)\./, '$10.'); // ".5" vira "0.5"
   if (!/^-?\d+(\.\d+)?$/.test(s)) return null;
   return Number(s);
 }
