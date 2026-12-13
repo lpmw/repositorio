@@ -33,8 +33,9 @@ Prompt completo: `docs/prompt-sistema.md`. Números e regras do negócio: `docs/
 - Apagar `dev/dados-locais.json` volta os dados para o seed.
 
 ## Mapa
-- `_compartilhado/seed/` Regras e Preços iniciais (seção 14 do plano) · `_compartilhado/modelos/` textos EN/PT
+- `_compartilhado/seed/` Regras, Preços e Mensagens iniciais (seção 14 do plano) · `_compartilhado/modelos/` textos EN/PT
 - `app/appsscript.json` · `app/lib/` lógica pura · `app/server/` funções do servidor · `app/ui/` telas (HTML)
+- Funções extras em Mais → Ferramentas: ver `docs/funcoes-novas.md`
 - `dev/` modo local (servidor-previa, armazem-local, carregar-app, dados-ficticios) · `tests/` testes Node
 - `.claude/skills/` e `.claude/commands/` (Fase 8) · `saidas/` rascunhos (fora do Git)
 
