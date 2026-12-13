@@ -31,7 +31,7 @@ test('porcentagem: 0 e 100 valem, fora disso não', () => {
 });
 
 test('dinheiro arredonda a 2 casas sem erro de centavo', () => {
-  assert.strictEqual(v.validarRegra('dinheiro', '1,005').valor, 1.01);
+  assert.strictEqual(v.validarRegra('dinheiro', '1,0050').valor, 1.01); // "1,005" agora é 1005 (milhar)
   assert.strictEqual(v.validarRegra('dinheiro', '0,1').valor, 0.1);
   assert.strictEqual(v.validarRegra('dinheiro', '$1,180.50').valor, 1180.5);
   assert.strictEqual(v.validarRegra('dinheiro', '0').ok, true);

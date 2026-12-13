@@ -16,6 +16,9 @@ var api = (function () {
       });
     }
     return fetch('/api/' + nome, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(args) })
+      .catch(function () {
+        throw new Error('Sem ligação com a prévia. A janela preta (node dev/servidor-previa.js) ainda está aberta?');
+      })
       .then(function (res) { return res.json(); })
       .then(function (dados) {
         if (dados && dados.erroServidor) throw new Error(dados.erroServidor);

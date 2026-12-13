@@ -12,11 +12,13 @@ Prompt completo: `docs/prompt-sistema.md`. Números e regras do negócio: `docs/
 ## Regras de código
 - `app/lib/`: só funções globais; termina com `if (typeof module !== 'undefined') module.exports = {...}`. Sem require/import.
 - Depois de mudar `app/lib/`, rode `node dev/gerar-ui-lib.js` (a tela usa a cópia `app/ui/lib.html`).
-- `app/server/`: funções públicas devolvem `{ok:true,...}` ou `{ok:false, erro}`; use `protegido_()` (erro vai para a aba Log). Função terminada em `_` é privada.
+- `app/server/`: funções públicas devolvem `{ok:true,...}` ou `{ok:false, erro}`; use `protegido_()` de `app/server/comum.js` (erro vai para a aba Log). Função terminada em `_` é privada.
+- Salvar uma tela inteira numa chamada só (ex.: `salvarPrecoTudo`): no Google cada chamada leva ~1 s. Confira tudo antes de gravar.
 - Servidor acessa dados só por `armazem()` (`lerTabela`, `gravarLinha`, `registrarLog`).
 - Tela chama o servidor só por `api.chamar('funcao', ...args)`; nunca `google.script.run` direto.
 - Nada de preço ou regra fixo no código: tudo vem de Regras/Preços. Se faltar número no plano, pergunte ao Lp. Nunca use valor de mercado.
 - Fuso America/New_York; datas ISO; telefone +1XXXXXXXXXX; dinheiro com 2 casas.
+- Números digitados (`lerNumero`): separador seguido de 3 dígitos é milhar ("1,450" = 1450), com 1-2 é decimal; "0,125" é decimal.
 - Links externos com `target="_blank"` (o app roda dentro de um quadro do Google).
 - Tela: botões ≥ 48 px, português, confirmação antes de apagar, Desfazer quando der.
 

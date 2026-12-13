@@ -50,19 +50,25 @@ var telaConfig = (function () {
     alvo.querySelectorAll('[data-aba]').forEach(function (b) {
       b.onclick = function () { estado.aba = b.getAttribute('data-aba'); render(alvo); };
     });
-    alvo.querySelectorAll('[data-regra]').forEach(function (b) {
-      b.onclick = function () { editarRegra(b.getAttribute('data-regra'), alvo); };
-    });
-    alvo.querySelectorAll('[data-preco]').forEach(function (b) {
-      b.onclick = function () { editarPreco(b.getAttribute('data-preco'), alvo); };
-    });
+    ligarItens(alvo);
     var busca = alvo.querySelector('.busca');
     if (busca) busca.oninput = function () {
       estado.busca = busca.value;
-      var pos = busca.selectionStart;
-      render(alvo);
-      var nova = alvo.querySelector('.busca'); nova.focus(); nova.setSelectionRange(pos, pos);
+      var lista = alvo.querySelector('#lista-precos');
+      lista.innerHTML = listaPrecosHtml();
+      ligarItens(lista, alvo);
     };
+  }
+
+  /** Liga os toques nos itens de regra e preço dentro de "onde". */
+  function ligarItens(onde, alvo) {
+    alvo = alvo || onde;
+    onde.querySelectorAll('[data-regra]').forEach(function (b) {
+      b.onclick = function () { editarRegra(b.getAttribute('data-regra'), alvo); };
+    });
+    onde.querySelectorAll('[data-preco]').forEach(function (b) {
+      b.onclick = function () { editarPreco(b.getAttribute('data-preco'), alvo); };
+    });
   }
 
   function agrupar(linhas, campo) {
@@ -85,14 +91,23 @@ var telaConfig = (function () {
     }).join('') + '</div>';
   }
 
+  /** Tira acentos e maiúsculas: "Prateleira" acha "prateléira" e vice-versa. */
+  function normalizar(t) {
+    return String(t == null ? '' : t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
   function renderPrecos() {
-    var termo = estado.busca.trim().toLowerCase();
+    return '<input class="busca" type="search" placeholder="Buscar código ou nome (ex.: G3, closet)" value="' + ui.escapar(estado.busca) + '" aria-label="Buscar preço">' +
+      '<div id="lista-precos">' + listaPrecosHtml() + '</div>';
+  }
+
+  function listaPrecosHtml() {
+    var termo = normalizar(estado.busca.trim());
     var linhas = estado.dados.precos.filter(function (p) {
-      return !termo || (p.codigo + ' ' + p.nome + ' ' + p.categoria).toLowerCase().indexOf(termo) > -1;
+      return !termo || normalizar(p.codigo + ' ' + p.nome + ' ' + p.categoria).indexOf(termo) > -1;
     });
-    var h = '<input class="busca" type="search" placeholder="Buscar código ou nome (ex.: G3, closet)" value="' + ui.escapar(estado.busca) + '" aria-label="Buscar preço">';
-    if (!linhas.length) return h + ui.vazio('Nada encontrado', 'Tente outro código ou nome. A tabela tem serviços (S), prateleiras (P), garagem (G) e closet (C).');
-    return h + '<div class="grade-2">' + agrupar(linhas, 'categoria').map(function (g) {
+    if (!linhas.length) return ui.vazio('Nada encontrado', 'Tente outro código ou nome. A tabela tem serviços (S), prateleiras (P), garagem (G) e closet (C).');
+    return '<div class="grade-2">' + agrupar(linhas, 'categoria').map(function (g) {
       return '<div><h2>' + ui.escapar(g.nome) + '</h2><ul class="lista cartao">' + g.linhas.map(function (p) {
         return '<li><button class="item" data-preco="' + ui.escapar(p.codigo) + '">' +
           '<span class="codigo">' + ui.escapar(p.codigo) + '</span>' +
@@ -152,16 +167,12 @@ var telaConfig = (function () {
       var mudouValor = String(v.valor) !== String(r.valor);
       var mudouConf = confirmado === !!r.estimativa;
       if (!mudouValor && !mudouConf) return ui.fecharFolha();
-      var anterior = { valor: r.valor, estimativa: r.estimativa };
       salvando(folha, true);
-      var passos = Promise.resolve();
-      if (mudouValor) passos = passos.then(function () { return api.chamar('salvarRegra', chave, texto); }).then(checar);
-      if (mudouConf) passos = passos.then(function () { return api.chamar('confirmarValor', 'Regras', chave, confirmado); }).then(checar);
-      passos.then(function (res) {
+      api.chamar('salvarRegraTudo', chave, mudouValor ? texto : null, mudouConf ? confirmado : null).then(checar).then(function (res) {
         atualizarLinha(estado.dados.regras, 'chave', res.linha);
         ui.fecharFolha(); render(alvo);
         ui.aviso('Salvo: ' + mostrarValorRegra(res.linha), { desfazer: function () {
-          desfazerRegra(chave, anterior, mudouValor, mudouConf, alvo);
+          desfazerRegra(chave, res.anterior, mudouValor, mudouConf, alvo);
         } });
       }).catch(function (e) { salvando(folha, false); ui.aviso(e.message, { erro: true }); });
     };
@@ -169,11 +180,10 @@ var telaConfig = (function () {
 
   function desfazerRegra(chave, anterior, mudouValor, mudouConf, alvo) {
     var r = estado.dados.regras.filter(function (x) { return x.chave === chave; })[0];
-    var passos = Promise.resolve();
-    if (mudouValor) passos = passos.then(function () { return api.chamar('salvarRegra', chave, valorParaTela(r.tipo, anterior.valor)); }).then(checar);
-    if (mudouConf) passos = passos.then(function () { return api.chamar('confirmarValor', 'Regras', chave, !anterior.estimativa); }).then(checar);
-    passos.then(function (res) { atualizarLinha(estado.dados.regras, 'chave', res.linha); render(alvo); ui.aviso('Desfeito.'); })
-      .catch(function (e) { ui.aviso(e.message, { erro: true }); });
+    api.chamar('salvarRegraTudo', chave, mudouValor ? valorParaTela(r.tipo, anterior.valor) : null,
+      mudouConf ? !anterior.estimativa : null).then(checar).then(function (res) {
+      atualizarLinha(estado.dados.regras, 'chave', res.linha); render(alvo); ui.aviso('Desfeito.');
+    }).catch(function (e) { ui.aviso(e.message, { erro: true }); });
   }
 
   function editarPreco(codigo, alvo) {
@@ -201,14 +211,10 @@ var telaConfig = (function () {
       var confirmado = folha.querySelector('#f-confirmado').checked;
       var mudouConf = confirmado === !!p.estimativa;
       if (!mudancas.length && !mudouConf) return ui.fecharFolha();
-      var estimativaAntes = p.estimativa;
+      var estimativaAntes = p.estimativa, campos = {};
+      mudancas.forEach(function (m) { campos[m.campo] = m.texto; });
       salvando(folha, true);
-      var passos = Promise.resolve();
-      mudancas.forEach(function (m) {
-        passos = passos.then(function () { return api.chamar('salvarPreco', codigo, m.campo, m.texto); }).then(checar);
-      });
-      if (mudouConf) passos = passos.then(function () { return api.chamar('confirmarValor', 'Preços', codigo, confirmado); }).then(checar);
-      passos.then(function (res) {
+      api.chamar('salvarPrecoTudo', codigo, campos, mudouConf ? confirmado : null).then(checar).then(function (res) {
         atualizarLinha(estado.dados.precos, 'codigo', res.linha);
         ui.fecharFolha(); render(alvo);
         ui.aviso('Salvo: ' + codigo, { desfazer: function () { desfazerPreco(codigo, mudancas, mudouConf ? estimativaAntes : null, alvo); } });
@@ -217,14 +223,11 @@ var telaConfig = (function () {
   }
 
   function desfazerPreco(codigo, mudancas, estimativaAntes, alvo) {
-    var passos = Promise.resolve();
-    mudancas.forEach(function (m) {
-      var tipo = CAMPOS_PRECO[m.campo];
-      passos = passos.then(function () { return api.chamar('salvarPreco', codigo, m.campo, valorParaTela(tipo, m.anterior)); }).then(checar);
-    });
-    if (estimativaAntes !== null) passos = passos.then(function () { return api.chamar('confirmarValor', 'Preços', codigo, !estimativaAntes); }).then(checar);
-    passos.then(function (res) { atualizarLinha(estado.dados.precos, 'codigo', res.linha); render(alvo); ui.aviso('Desfeito.'); })
-      .catch(function (e) { ui.aviso(e.message, { erro: true }); });
+    var campos = {};
+    mudancas.forEach(function (m) { campos[m.campo] = valorParaTela(CAMPOS_PRECO[m.campo], m.anterior); });
+    api.chamar('salvarPrecoTudo', codigo, campos, estimativaAntes !== null ? !estimativaAntes : null).then(checar).then(function (res) {
+      atualizarLinha(estado.dados.precos, 'codigo', res.linha); render(alvo); ui.aviso('Desfeito.');
+    }).catch(function (e) { ui.aviso(e.message, { erro: true }); });
   }
 
   function checar(res) {

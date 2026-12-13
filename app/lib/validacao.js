@@ -3,28 +3,35 @@
  * Padrão da pasta lib/: funções globais (Apps Script) e module.exports só no Node.
  */
 
-/** Converte texto digitado em número. Aceita "1,45", "1.45", "$1,450.00", "10%". */
+/**
+ * Converte texto digitado em número. Aceita "1,45", "1.45", "$1,450.00", "1.450", "10%", ".5".
+ * Com os dois separadores ("1.450,00" ou "1,450.00"), o último é o decimal.
+ * Com um só tipo de separador (regra do negócio nos EUA, 13/12/2026): seguido de
+ * exatamente 3 dígitos é milhar ("1,450" e "1.450" = 1450; "2,000,000" = 2000000);
+ * com outra quantidade de dígitos é decimal ("1,45", "1,4567").
+ * Começando com 0 não é milhar: "0,125" = 0,125.
+ */
 function lerNumero(texto) {
   if (typeof texto === 'number') return isFinite(texto) ? texto : null;
   if (texto === null || texto === undefined) return null;
   var s = String(texto).trim();
   if (/\d\s+\d/.test(s)) return null; // "5 6": dois números, não um
-  s = s.replace(/[$\s]/g, '').replace('%', '');
+  s = s.replace(/[$\s]/g, '').replace(/%$/, '');
   if (s === '') return null;
-  // "1.450,00" ou "1,450.00": o último separador é o decimal
   var ultVirg = s.lastIndexOf(','), ultPonto = s.lastIndexOf('.');
   if (ultVirg > -1 && ultPonto > -1) {
     var dec = ultVirg > ultPonto ? ',' : '.';
     var mil = dec === ',' ? '.' : ',';
-    s = s.split(mil).join('').replace(dec, '.');
-  } else if (ultVirg > -1) {
-    // "2,000,000": vírgula repetida só pode ser milhar (grupos de 3)
-    if (s.indexOf(',') === ultVirg) s = s.replace(',', '.');
-    else if (/^-?\d{1,3}(,\d{3})+$/.test(s)) s = s.split(',').join('');
+    s = s.split(mil).join('');
+    if (s.indexOf(dec) !== s.lastIndexOf(dec)) return null;
+    s = s.replace(dec, '.');
+  } else if (ultVirg > -1 || ultPonto > -1) {
+    var partes = s.split(ultVirg > -1 ? ',' : '.');
+    var milhar = /^-?[1-9]\d{0,2}$/.test(partes[0]) &&
+      partes.slice(1).every(function (p) { return /^\d{3}$/.test(p); });
+    if (milhar) s = partes.join('');
+    else if (partes.length === 2) s = partes[0] + '.' + partes[1];
     else return null;
-  } else if (ultPonto > -1 && s.indexOf('.') !== ultPonto) {
-    if (!/^-?\d{1,3}(\.\d{3})+$/.test(s)) return null;
-    s = s.split('.').join(''); // "2.000.000"
   }
   s = s.replace(/^(-?)\./, '$10.'); // ".5" vira "0.5"
   if (!/^-?\d+(\.\d+)?$/.test(s)) return null;
@@ -90,7 +97,11 @@ function valorParaTela(tipo, valor) {
   if (valor === null || valor === undefined || valor === '') return '';
   if (tipo === 'pct') return formatarNumero(arredondarCasas(Number(valor) * 100, 2), 0, 2);
   if (tipo === 'dinheiro' || tipo === 'dinheiro_ou_vazio') return formatarNumero(Number(valor), 2, 2);
-  if (tipo === 'numero') return formatarNumero(Number(valor), 0, 4);
+  if (tipo === 'numero') {
+    var t = formatarNumero(Number(valor), 0, 4);
+    // "1,125" seria lido como 1125 (milhar): mostra "1,1250", que volta como 1,125
+    return /^-?[1-9]\d{0,2},\d{3}$/.test(t) ? t + '0' : t;
+  }
   if (tipo === 'lista') return String(valor).split(',').join(', ');
   return String(valor);
 }

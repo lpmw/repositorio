@@ -22,7 +22,8 @@ test('regra em porcentagem: digita 10, guarda 0,10', () => {
 
 test('regra em dinheiro e número', () => {
   assert.deepStrictEqual(v.validarRegra('dinheiro', '75'), { ok: true, valor: 75 });
-  assert.deepStrictEqual(v.validarRegra('dinheiro', '1,456'), { ok: true, valor: 1.46 });
+  assert.deepStrictEqual(v.validarRegra('dinheiro', '1,4567'), { ok: true, valor: 1.46 });
+  assert.deepStrictEqual(v.validarRegra('dinheiro', '1,456'), { ok: true, valor: 1456 }); // 3 dígitos = milhar
   assert.strictEqual(v.validarRegra('dinheiro', '-5').ok, false);
   assert.strictEqual(v.validarRegra('numero', '').ok, false);
   assert.strictEqual(v.validarRegra('tipo-que-nao-existe', '1').ok, false);
