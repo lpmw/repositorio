@@ -28,7 +28,6 @@ Depois: 7 Financeiro e Painel · 5 Ficha de medição · 8b resto da ponte · 9 
 | Calculadora | Conferir na loja o preço das chapas (3/4", melamina, 1/4") e marcar "Confirmei" na tela |
 | Painel (indicador 4) | Tirar ou não o dinheiro do deslocamento da "receita por hora" |
 | Google | Criar o Gmail do negócio (o passo a passo vem na fase) |
-| Google | Como publicar: Controle Remoto no seu PC (recomendado) ou colar um pacote no site do Apps Script |
 | CRM | Bairro de base (para o raio de 30 mi) e dias/horários das suas 8 h por semana |
 | Ferramentas | Confirmar folga da faixa rápida (20%) e as opções Básica −20% / Premium +30%; revisar os 2 textos novos de pós-venda |
 | Mais tarde | Link de avaliação do Google, quando criar o perfil do negócio |
@@ -39,6 +38,7 @@ Depois: 7 Financeiro e Painel · 5 Ficha de medição · 8b resto da ponte · 9 
 - "1,450" = 1450 (separador com 3 dígitos depois é milhar).
 - Visual novo (cores da marca, modo escuro automático) e Ferramentas extras (faixa rápida, 3 opções, pós-venda, rota do dia, cópia de segurança).
 - Ordem das fases da revisão de 13/12 (CRM dividido em 4a e 4b, ponte com o Claude antecipada).
+- Publicar no Google pelo Controle Remoto no PC do Lp (ele só faz o login do Google; 17/12).
 - **Tudo privado por padrão:** repositório, páginas de teste e documentos.
 
 ## Onde fica cada coisa
