@@ -13,7 +13,7 @@ Responder dúvidas de preço e política com o que está escrito, citando de ond
 - Opcional: Preços e Regras atuais copiados do app (valem mais que o seed).
 
 ## Passos
-1. Procure a resposta nesta ordem: valores colados do app → `_compartilhado/seed/regras.json` e `precos.json` → `docs/plano-negocio.md` → `docs/plano-consolidado.md`.
+1. Procure a resposta nesta ordem: valores colados do app → `_compartilhado/seed/regras.json` e `precos.json` → `docs/negocio/plano-negocio.md` → `docs/negocio/plano-consolidado.md`.
 2. Responda em até 5 linhas, com a conta aberta quando houver número (ex.: "22 mi de ida: 7 mi extras × $1,45 = $10,15").
 3. Diga a fonte (ex.: "regra `valor_milha`" ou "plano, seção 7").
 4. Se o valor está marcado como estimativa, diga "estimativa, ainda não confirmado".

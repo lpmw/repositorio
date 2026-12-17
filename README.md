@@ -1,13 +1,17 @@
 # Wong Cabinets & Closets · sistema
 
 O app do negócio: funil de clientes, calculadora de preço, propostas e financeiro.
-Por enquanto (Fase 1) ele roda **só no seu computador**, com dados de teste. O Google entra na Fase 3.
+Por enquanto ele roda **só no seu computador**, com dados de teste. O Google entra na Fase 3.
+
+**Onde estamos, o que falta e o que depende de você:** [ONDE-ESTAMOS.md](ONDE-ESTAMOS.md).
+
+Documentos: `docs/negocio/` (planos e números) · `docs/sistema/` (como o app funciona) · `docs/claude/` (prompts e como usar o Claude).
 
 ## 1. Preparar o computador (uma vez só)
 
 1. **Instale o Node.js** (grátis): entre em https://nodejs.org, baixe a versão **LTS** e instale com "Avançar" até o fim.
-2. **Baixe o projeto:** no GitHub, abra o repositório, escolha o branch de trabalho, clique no botão verde **Code** → **Download ZIP** e descompacte numa pasta, por exemplo `Documentos\wong`.
-   (Se você já usa o Git: `git clone` e `git checkout` do branch.)
+2. **Baixe o projeto:** no GitHub, abra o repositório, fique no branch **master** (a versão oficial), clique no botão verde **Code** → **Download ZIP** e descompacte numa pasta, por exemplo `Documentos\wong`.
+   (Se você já usa o Git: `git clone`.)
 
 ## 2. Abrir o app no computador
 

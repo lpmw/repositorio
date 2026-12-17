@@ -1,7 +1,8 @@
 # Wong Cabinets & Closets · sistema
 
 Marcenaria de 1 pessoa (Lp) em Orlando, FL. Lp fala português, não é programador: explique simples.
-Prompt completo: `docs/prompt-sistema.md`. Números e regras do negócio: `docs/plano-negocio.md` (vale sobre `docs/plano-consolidado.md`).
+Onde estamos e o que falta: `ONDE-ESTAMOS.md` (atualize no fim de cada fase).
+Prompt completo: `docs/claude/prompt-sistema.md`. Números e regras do negócio: `docs/negocio/plano-negocio.md` (vale sobre `docs/negocio/plano-consolidado.md`).
 
 ## Arquitetura (não mudar sem perguntar ao Lp)
 - Dados: planilha Google "Wong CRM" (abas Regras, Preços, Log…). No modo local: `dev/dados-locais.json`.
@@ -37,14 +38,15 @@ Prompt completo: `docs/prompt-sistema.md`. Números e regras do negócio: `docs/
 ## Mapa
 - `_compartilhado/seed/` Regras, Preços e Mensagens iniciais (seção 14 do plano) · `_compartilhado/modelos/` textos EN/PT
 - `app/appsscript.json` · `app/lib/` lógica pura · `app/server/` funções do servidor · `app/ui/` telas (HTML)
-- Funções extras em Mais → Ferramentas: ver `docs/funcoes-novas.md`
+- Funções extras em Mais → Ferramentas: ver `docs/sistema/funcoes-novas.md`
 - `dev/` modo local (servidor-previa, armazem-local, carregar-app, dados-ficticios) · `tests/` testes Node
 - `.claude/skills/` (6 skills) e `.claude/commands/` (/lead, /post, /semana, /proxima-fase, /nova-automacao) · `saidas/` rascunhos (fora do Git)
-- `docs/prompts-fases.md` prompt de cada fase (ordem nova) · `docs/formato-json.md` ponte com o Claude · `docs/usar-claude.md` guia do Lp
+- `docs/claude/prompts-fases.md` prompt de cada fase (ordem nova) · `docs/sistema/formato-json.md` ponte com o Claude · `docs/claude/usar-claude.md` guia do Lp
 
 ## Como trabalhar
 - Uma fase por vez; esperar o "ok" do Lp no começo e no fim de cada fase.
-- Fim de fase: testes passando, prévia/versão de teste, roteiro do que tocar no celular, pendências, commit num branch.
+- Fim de fase: testes passando, prévia/versão de teste, roteiro do que tocar no celular, pendências, `ONDE-ESTAMOS.md` atualizado, commit num branch.
+- Tudo privado por padrão: repositório, páginas de teste (Artifacts) e documentos. Nunca compartilhar sem o Lp pedir.
 - Pedir confirmação antes de apagar arquivos, commit no master, push, PR, clasp push/deploy.
 
 ## Fases

@@ -27,7 +27,7 @@ Mínimo usável = ordens 0 a 6 (~6–7 h suas, ~30–40 h do Claude).
 ---
 
 ## Ordem 0 · Ajustes
-Já feito na versão final de 13/12: item 1 (lerNumero com milhar, testado). Falta só o 2 e o 3.
+Já feito: item 1 (lerNumero com milhar, testado, 13/12) e item 3 (docs alinhados, 17/12). Falta só o 2.
 ```
 Fase de Ajustes. Leia CLAUDE.md e a seção 3 da revisão.
 1. lerNumero (app/lib/validacao.js): um só separador seguido de exatamente 3 dígitos é milhar ("1.180", "1,180", "$1,210" = 1180, 1210); 1 ou 2 dígitos depois é decimal ("1,45" = 1.45). Testes para os 6 casos.
@@ -38,7 +38,7 @@ Pronto quando: testes novos passam e a página de teste aceita 1.180 como $1.180
 
 ## Ordem 1 · Fase 2 · Calculadora
 ```
-Fase 2 (Calculadora). Leia a seção 3 e 4 do docs/plano-negocio.md e o seed.
+Fase 2 (Calculadora). Leia a seção 3 e 4 do docs/negocio/plano-negocio.md e o seed.
 - app/lib/preco.js, funções puras: precoItem(codigo, qtd, medidas, regras, precos), deslocamento(milhas, regras), totalVisita(itens, milhas, regras, precos) aplicando minimo_visita por visita (não por item), arredondar para cima a múltiplo de $5 por item, preço fixo de S1 e S5, regras de medida de G (acima de 36" = 2 módulos) e C (acima de 6 ft soma C+ por ft; acima de 10 ft = projeto especial), alerta_valor_contrato.
 - Testes reproduzindo a tabela 4.1 e 4.2 inteira (P1 $185, P2 $590, G3 $1.180, C1 $1.210 etc.) e casos: 0 milhas, 22 milhas, 31 milhas (fora do raio), quantidade 0.
 - Tela Calculadora em Mais: escolher código, medidas, milhas; mostra materiais, horas, custo, preço, margem, receita/h, mínimo e deslocamento com a conta aberta; marca "estimativa".
@@ -68,10 +68,10 @@ Pronto quando: 10 leads fictícios passam pelo funil inteiro e 1 repetido é jun
 
 ## Ordem 4 · Fase 8a · Ponte mínima com o Claude
 ```
-Fase 8a. O formato está em docs/formato-json.md e a skill em .claude/skills/qualificar-lead.
+Fase 8a. O formato está em docs/sistema/formato-json.md e a skill em .claude/skills/qualificar-lead.
 - Botão "Copiar para o Claude" no Lead (JSON tipo lead).
 - Tela "Importar do Claude": colar JSON, conferir versao, tipo e campos (recusa campo desconhecido dizendo qual), mostrar a prévia do que muda, salvar só quando eu confirmo; passar pela regra de repetidos.
-- app/lib/ponte.js com validarBloco(json) e testes com os exemplos de docs/formato-json.md.
+- app/lib/ponte.js com validarBloco(json) e testes com os exemplos de docs/sistema/formato-json.md.
 Pronto quando: 5 mensagens de exemplo (EN e PT) viram leads sem erro e 1 JSON com campo desconhecido é recusado.
 ```
 

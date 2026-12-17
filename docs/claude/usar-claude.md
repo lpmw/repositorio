@@ -18,7 +18,7 @@ Também dá para falar normal ("qualifica essa mensagem…", "organiza minha med
 ## Jeito 2: Claude pelo site ou app do celular (sem instalar nada)
 1. Em claude.ai, crie um **Projeto** chamado "Wong Cabinets".
 2. Em "Instruções do projeto", cole o bloco abaixo.
-3. Em "Conhecimento do projeto", envie: `docs/plano-negocio.md`, `docs/formato-json.md`, `_compartilhado/seed/precos.json`, `_compartilhado/seed/regras.json` e os arquivos `SKILL.md` de `.claude/skills/`.
+3. Em "Conhecimento do projeto", envie: `docs/negocio/plano-negocio.md`, `docs/sistema/formato-json.md`, `_compartilhado/seed/precos.json`, `_compartilhado/seed/regras.json` e os arquivos `SKILL.md` de `.claude/skills/`.
 4. Quando mudar preço no app, envie de novo os arquivos de Preços e Regras (ou cole os novos valores na conversa).
 
 ```

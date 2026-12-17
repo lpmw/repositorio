@@ -37,8 +37,8 @@ test('cada comando tem description', () => {
   }
 });
 
-test('exemplos de docs/formato-json.md são JSON válido com versao 1 e tipo conhecido', () => {
-  const blocos = blocosJson(fs.readFileSync(path.join(raiz, 'docs/formato-json.md'), 'utf8'));
+test('exemplos de docs/sistema/formato-json.md são JSON válido com versao 1 e tipo conhecido', () => {
+  const blocos = blocosJson(fs.readFileSync(path.join(raiz, 'docs/sistema/formato-json.md'), 'utf8'));
   const vistos = new Set();
   for (const b of blocos) {
     const obj = JSON.parse(b);
@@ -52,7 +52,7 @@ test('exemplos de docs/formato-json.md são JSON válido com versao 1 e tipo con
 test('exemplo de lead usa só códigos que existem em Preços e faixa coerente', () => {
   const precos = require('../_compartilhado/seed/precos.json');
   const codigos = new Set(precos.map(p => p.codigo));
-  const lead = blocosJson(fs.readFileSync(path.join(raiz, 'docs/formato-json.md'), 'utf8'))
+  const lead = blocosJson(fs.readFileSync(path.join(raiz, 'docs/sistema/formato-json.md'), 'utf8'))
     .map(b => JSON.parse(b)).find(o => o.tipo === 'lead');
   for (const c of lead.produtos.concat(lead.faixa_preco.codigos)) assert.ok(codigos.has(c), 'código inexistente ' + c);
   assert.match(lead.telefone, /^\+1\d{10}$/);
