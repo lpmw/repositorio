@@ -1,0 +1,195 @@
+<script>
+/* Tela Ferramentas: faixa rápida, pós-venda, 3 opções, rota do dia e cópia de segurança. */
+var telaFerramentas = (function () {
+  var E = function (t) { return ui.escapar(t); };
+  var LISTA = [
+    ['faixa', 'Faixa de preço rápida', 'Responde o lead em 1 minuto, com mensagem pronta no WhatsApp'],
+    ['opcoes', 'Proposta com 3 opções', 'Básica, Recomendada e Premium a partir de um preço'],
+    ['posvenda', 'Pós-venda', 'Datas para pedir avaliação, checar o uso e oferecer revisão'],
+    ['rota', 'Rota do dia', 'Visitas do dia num link do Google Maps'],
+    ['copia', 'Cópia de segurança', 'Guarda uma cópia de todos os dados']
+  ];
+
+  function campo(id, rotulo, extra, dica) {
+    return '<label class="campo"><span class="campo-rotulo">' + rotulo + '</span><span class="campo-entrada">' +
+      '<input id="' + id + '" autocomplete="off" ' + (extra || '') + '></span>' + (dica ? '<span class="campo-dica">' + dica + '</span>' : '') + '</label>';
+  }
+  function idiomaHtml() {
+    return '<div class="abas" role="tablist" id="f-idioma"><button class="aba" data-idioma="en" aria-selected="true">Inglês</button>' +
+      '<button class="aba" data-idioma="pt" aria-selected="false">Português</button></div>';
+  }
+  function idiomaAtivo(alvo) {
+    var b = alvo.querySelector('#f-idioma [aria-selected="true"]'); return b ? b.getAttribute('data-idioma') : 'en';
+  }
+  function ligarIdioma(alvo, aoMudar) {
+    alvo.querySelectorAll('[data-idioma]').forEach(function (b) {
+      b.onclick = function () {
+        alvo.querySelectorAll('[data-idioma]').forEach(function (x) { x.setAttribute('aria-selected', String(x === b)); });
+        if (aoMudar) aoMudar();
+      };
+    });
+  }
+  function voltar() { return '<p><button class="botao botao-secundario" data-ir="ferramentas">← Ferramentas</button></p>'; }
+  function val(alvo, id) { var e = alvo.querySelector('#' + id); return e ? e.value : ''; }
+  function erro(caixa, texto) { caixa.innerHTML = '<div class="cartao" style="padding:16px;border-color:var(--perigo)">' + E(texto) + '</div>'; }
+  function falhou(caixa) { return function (e) { erro(caixa, 'Não consegui falar com o servidor: ' + (e && e.message || e)); }; }
+
+  function mensagemHtml(m) {
+    if (!m || !m.texto) return '';
+    return '<div class="cartao" style="padding:16px;margin-top:12px"><p style="margin-top:0;white-space:pre-wrap">' + E(m.texto) + '</p>' +
+      (m.faltando && m.faltando.length ? '<p class="campo-dica">Falta preencher: ' + E(m.faltando.join(', ')) + '</p>' : '') +
+      '<a class="botao botao-principal botao-largo" style="text-decoration:none;display:flex;align-items:center;justify-content:center" target="_blank" rel="noopener" href="' + E(m.link) + '">Abrir no WhatsApp</a>' +
+      '<p class="campo-dica">Você revisa e aperta enviar no WhatsApp. Nada sai sozinho.</p></div>';
+  }
+
+  /* ---------- Menu ---------- */
+  function menu(alvo) {
+    alvo.innerHTML = '<h1>Ferramentas</h1><p class="sub">Funções novas. Os números vêm de Configurações; o que está em estimativa ainda precisa da sua confirmação.</p>' +
+      '<ul class="lista cartao">' + LISTA.map(function (i) {
+        return '<li><button class="item" data-ir="ferramenta-' + i[0] + '"><span class="item-texto"><span class="item-titulo">' + i[1] +
+          '</span><span class="item-detalhe" style="display:block">' + i[2] + '</span></span>' + ui.SETA + '</button></li>';
+      }).join('') + '</ul>';
+  }
+
+  /* ---------- Faixa rápida ---------- */
+  function faixa(alvo) {
+    alvo.innerHTML = '<h1>Faixa de preço rápida</h1><div class="carregando">Carregando a tabela de preços…</div>';
+    var cfg = api.cache.ler('config');
+    var montar = function (precos) {
+      var opcoes = precos.map(function (p) { return '<option value="' + E(p.codigo) + '">' + E(p.codigo + ' · ' + p.nome) + '</option>'; }).join('');
+      alvo.innerHTML = '<h1>Faixa de preço rápida</h1><p class="sub">Escolha o que o cliente pediu. Sai "entre $X e $Y" e a 1ª resposta pronta. Não inclui deslocamento.</p>' +
+        '<div class="cartao" style="padding:16px"><div id="f-itens"></div>' +
+        '<button class="botao botao-secundario" id="f-mais-item">+ Outro item</button>' +
+        campo('f-nome', 'Nome do cliente', 'placeholder="ex.: Maria"') +
+        campo('f-tel', 'WhatsApp do cliente', 'inputmode="tel" placeholder="(407) 555-0123"', 'Pode deixar vazio e escolher o contato no WhatsApp.') +
+        idiomaHtml() + '<button class="botao botao-principal botao-largo" id="f-calcular">Calcular faixa</button></div>' +
+        '<div id="f-resultado"></div>' + voltar();
+      var itens = alvo.querySelector('#f-itens');
+      var addItem = function () {
+        var d = document.createElement('div');
+        d.style.cssText = 'display:flex;gap:8px;margin-bottom:8px';
+        d.innerHTML = '<select class="f-codigo busca" style="flex:1;margin:0" aria-label="Item">' + opcoes + '</select>' +
+          '<input class="f-qtd busca" style="width:80px;margin:0" inputmode="decimal" value="1" aria-label="Quantidade">';
+        itens.appendChild(d);
+      };
+      addItem();
+      alvo.querySelector('#f-mais-item').onclick = addItem;
+      ligarIdioma(alvo);
+      alvo.querySelector('#f-calcular').onclick = function () {
+        var lista = [];
+        itens.querySelectorAll('div').forEach(function (d) {
+          lista.push({ codigo: d.querySelector('.f-codigo').value, qtd: lerNumero(d.querySelector('.f-qtd').value) });
+        });
+        var caixa = alvo.querySelector('#f-resultado');
+        caixa.innerHTML = '<div class="carregando">Calculando…</div>';
+        api.chamar('calcularFaixaRapida', lista, idiomaAtivo(alvo), val(alvo, 'f-nome'), val(alvo, 'f-tel')).then(function (r) {
+          if (!r.ok) return erro(caixa, r.erro);
+          caixa.innerHTML = '<p class="f-faixa" style="font-size:2em;font-weight:800;margin:16px 0 8px">' + E(r.texto) + '</p><ul class="lista cartao">' + r.linhas.map(function (l) {
+            return '<li><div class="item"><span class="codigo">' + E(l.codigo) + '</span><span class="item-texto"><span class="item-titulo">' + E(l.qtd + ' × ' + l.nome) + '</span></span><span class="item-valor">' + ui.dinheiro(l.total) + '</span></div></li>';
+          }).join('') + '</ul>' +
+            (r.usouMinimoVisita ? '<p class="campo-dica">A soma ficou abaixo do mínimo da visita, então a faixa começa no mínimo.</p>' : '') +
+            (r.temEstimativa ? '<p class="campo-dica"><span class="etiqueta etiqueta-estimativa">estimativa</span> Algum número usado ainda não foi confirmado em Configurações.</p>' : '') +
+            mensagemHtml(r.mensagem);
+        }, falhou(caixa));
+      };
+    };
+    if (cfg && cfg.precos) montar(cfg.precos);
+    api.chamar('obterConfiguracao').then(function (r) {
+      if (r.ok) { api.cache.gravar('config', r); if (!cfg || !cfg.precos) montar(r.precos); }
+    });
+  }
+
+  /* ---------- 3 opções ---------- */
+  function opcoes(alvo) {
+    alvo.innerHTML = '<h1>Proposta com 3 opções</h1><p class="sub">Digite o preço calculado do projeto. Ele vira a opção Recomendada; a Básica e a Premium saem das porcentagens em Configurações → Regras → Proposta.</p>' +
+      '<div class="cartao" style="padding:16px">' + campo('f-preco', 'Preço do projeto ($)', 'inputmode="decimal" placeholder="ex.: 1200"') +
+      '<button class="botao botao-principal botao-largo" id="f-calcular">Montar as 3 opções</button></div><div id="f-resultado"></div>' + voltar();
+    alvo.querySelector('#f-calcular').onclick = function () {
+      var caixa = alvo.querySelector('#f-resultado');
+      api.chamar('calcularTresOpcoes', val(alvo, 'f-preco')).then(function (r) {
+        if (!r.ok) return erro(caixa, r.erro);
+        caixa.innerHTML = '<div class="grade-2" style="margin-top:12px">' + r.opcoes.map(function (o) {
+          return '<div class="cartao" style="padding:16px' + (o.recomendada ? ';border:2px solid var(--destaque)' : '') + '">' +
+            '<h3 style="margin:0">' + E(o.nomePt) + ' <span class="campo-dica">(' + E(o.nomeEn) + ')</span></h3>' +
+            '<p style="font-size:1.6em;margin:8px 0">' + ui.dinheiro(o.preco) + '</p>' +
+            (o.recomendada ? '<span class="etiqueta etiqueta-confirmado">a que você recomenda</span>' : '') +
+            (o.alertaLicenca ? '<p class="campo-dica">⚠ Igual ou acima do alerta de licença (seção 12 do plano).</p>' : '') + '</div>';
+        }).join('') + '</div><p class="campo-dica">O que muda em cada opção (material, ferragem, acabamento) você escreve na proposta. Os nomes das opções ficam na aba Mensagens.</p>';
+      }, falhou(caixa));
+    };
+  }
+
+  /* ---------- Pós-venda ---------- */
+  function posvenda(alvo) {
+    var hoje = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+    alvo.innerHTML = '<h1>Pós-venda</h1><p class="sub">A partir da data da instalação: pedir avaliação, checar o uso e oferecer a revisão de 1 ano. Os dias vêm da regra de pós-venda.</p>' +
+      '<div class="cartao" style="padding:16px">' + campo('f-data', 'Data da instalação', 'type="date" value="' + hoje + '"') +
+      campo('f-nome', 'Nome do cliente', 'placeholder="ex.: John"') + campo('f-produto', 'O que foi instalado', 'placeholder="ex.: garage cabinets"', 'Escreva no idioma do cliente.') +
+      campo('f-tel', 'WhatsApp do cliente', 'inputmode="tel" placeholder="(407) 555-0123"') + idiomaHtml() +
+      '<button class="botao botao-principal botao-largo" id="f-calcular">Ver as datas</button></div><div id="f-resultado"></div>' + voltar();
+    ligarIdioma(alvo);
+    var NOMES = { avaliacao: 'Pedir avaliação no Google', checar_uso: 'Checar o uso e oferecer outro cômodo', revisao: 'Revisão de 1 ano e indicação' };
+    alvo.querySelector('#f-calcular').onclick = function () {
+      var caixa = alvo.querySelector('#f-resultado');
+      api.chamar('obterAgendaPosVenda', val(alvo, 'f-data'), idiomaAtivo(alvo), val(alvo, 'f-nome'), val(alvo, 'f-produto'), val(alvo, 'f-tel')).then(function (r) {
+        if (!r.ok) return erro(caixa, r.erro);
+        caixa.innerHTML = (r.semLinkAvaliacao ? '<p class="campo-dica">⚠ Falta o link de avaliação do Google em Configurações → Regras → Funil.</p>' : '') +
+          r.itens.map(function (i) {
+            var data = new Date(i.data + 'T12:00:00').toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
+            return '<h2>' + E(data) + ' · ' + E(NOMES[i.uso] || i.uso) + '</h2>' + mensagemHtml(i.mensagem);
+          }).join('') + '<p class="campo-dica">Na Fase 4 (CRM) estes lembretes entram sozinhos na tela Hoje.</p>';
+      }, falhou(caixa));
+    };
+  }
+
+  /* ---------- Rota do dia ---------- */
+  function rota(alvo) {
+    alvo.innerHTML = '<h1>Rota do dia</h1><p class="sub">Um endereço por linha, na ordem das visitas. Sai um link do Google Maps com todas as paradas.</p>' +
+      '<div class="cartao" style="padding:16px">' + campo('f-partida', 'Saindo de (opcional)', 'placeholder="Vazio = onde você estiver"') +
+      '<label class="campo"><span class="campo-rotulo">Endereços das visitas</span><textarea id="f-enderecos" class="busca" rows="5" style="width:100%;min-height:120px" placeholder="123 Main St, Orlando, FL&#10;456 Oak Ave, Winter Park, FL"></textarea></label>' +
+      '<button class="botao botao-principal botao-largo" id="f-calcular">Montar a rota</button></div><div id="f-resultado"></div>' + voltar();
+    alvo.querySelector('#f-calcular').onclick = function () {
+      var caixa = alvo.querySelector('#f-resultado');
+      api.chamar('montarRotaDoDia', val(alvo, 'f-partida'), val(alvo, 'f-enderecos')).then(function (r) {
+        if (!r.ok) return erro(caixa, r.erro);
+        caixa.innerHTML = '<div class="cartao" style="padding:16px;margin-top:12px"><ol style="margin-top:0">' + r.paradas.map(function (p) { return '<li>' + E(p) + '</li>'; }).join('') + '</ol>' +
+          r.avisos.map(function (a) { return '<p class="campo-dica">' + E(a) + '</p>'; }).join('') +
+          '<a class="botao botao-principal botao-largo" style="text-decoration:none;display:flex;align-items:center;justify-content:center" target="_blank" rel="noopener" href="' + E(r.url) + '">Abrir no Google Maps</a></div>';
+      }, falhou(caixa));
+    };
+  }
+
+  /* ---------- Cópia de segurança ---------- */
+  function copia(alvo) {
+    alvo.innerHTML = '<h1>Cópia de segurança</h1><div class="carregando">Procurando cópias…</div>';
+    var listar = function () {
+      api.chamar('listarCopiasSeguranca').then(function (r) {
+        if (!r.ok) return erro(alvo, r.erro);
+        alvo.innerHTML = '<h1>Cópia de segurança</h1><p class="sub">Guarda uma cópia de todos os dados. Ficam as mais novas (quantas, você escolhe em Configurações → Regras → Segurança).</p>' +
+          '<div class="cartao" style="padding:16px"><button class="botao botao-principal botao-largo" id="f-agora">Fazer cópia agora</button>' +
+          '<button class="botao botao-secundario botao-largo" id="f-semanal" style="margin-top:8px">' + (r.semanalLigada ? 'Cópia semanal ligada ✓' : 'Ligar cópia toda semana (domingo, 3 h)') + '</button></div>' +
+          '<h2>Cópias guardadas</h2>' + (r.copias.length ? '<ul class="lista cartao">' + r.copias.map(function (c) {
+            return '<li><div class="item"><span class="item-texto"><span class="item-titulo">' + E(c.nome) + '</span><span class="item-detalhe" style="display:block">' + E(new Date(c.criadaEm).toLocaleString('pt-BR')) + '</span></span></div></li>';
+          }).join('') + '</ul>' : ui.vazio('Nenhuma cópia ainda', 'Toque em "Fazer cópia agora".')) + voltar();
+        alvo.querySelector('#f-agora').onclick = function () {
+          api.chamar('fazerCopiaSeguranca').then(function (x) {
+            if (!x.ok) return ui.aviso(x.erro, { erro: true });
+            ui.aviso('Cópia feita: ' + x.nome + (x.apagadas ? ' (' + x.apagadas + ' antiga apagada)' : ''));
+            listar();
+          });
+        };
+        alvo.querySelector('#f-semanal').onclick = function () {
+          api.chamar('ligarCopiaSemanal').then(function (x) {
+            if (!x.ok) return ui.aviso(x.erro, { erro: true });
+            ui.aviso('Cópia semanal ligada.'); listar();
+          });
+        };
+      }, function (e) { erro(alvo, String(e && e.message || e)); });
+    };
+    listar();
+  }
+
+  var TELAS = { ferramentas: menu, 'ferramenta-faixa': faixa, 'ferramenta-opcoes': opcoes, 'ferramenta-posvenda': posvenda, 'ferramenta-rota': rota, 'ferramenta-copia': copia };
+  return { tem: function (t) { return !!TELAS[t]; }, abrir: function (t, alvo) { TELAS[t](alvo); } };
+})();
+</script>

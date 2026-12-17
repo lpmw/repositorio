@@ -1,0 +1,64 @@
+<script>
+/* Peças reutilizáveis das telas. */
+var ui = (function () {
+  function escapar(t) {
+    return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function dinheiro(n) {
+    if (n === null || n === undefined || n === '') return '—';
+    var casas = Math.round(n) === Number(n) ? 0 : 2;
+    return '$' + Number(n).toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: 2 });
+  }
+
+  var SETA = '<svg class="seta" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6-1.4-1.4L12.2 12 7.6 7.4z"/></svg>';
+
+  function etiquetaEstimativa(linha) {
+    return linha.estimativa
+      ? ' <span class="etiqueta etiqueta-estimativa">estimativa</span>'
+      : ' <span class="etiqueta etiqueta-confirmado">confirmado</span>';
+  }
+
+  function vazio(titulo, texto, botaoHtml) {
+    return '<div class="vazio cartao"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4zm0 4l9 4 9-4v2l-9 4-9-4v-2zm0 4l9 4 9-4v2l-9 4-9-4v-2z"/></svg>' +
+      '<h3>' + escapar(titulo) + '</h3><p>' + texto + '</p>' + (botaoHtml || '') + '</div>';
+  }
+
+  /* Folha de edição que sobe de baixo */
+  var aoFecharFolha = null;
+  function abrirFolha(html, aoFechar) {
+    var f = document.getElementById('folha');
+    f.innerHTML = html;
+    f.hidden = false;
+    document.getElementById('folha-fundo').hidden = false;
+    aoFecharFolha = aoFechar || null;
+    var primeiro = f.querySelector('input[inputmode="decimal"]') || f.querySelector('input, button');
+    if (primeiro) setTimeout(function () { primeiro.focus(); if (primeiro.select) primeiro.select(); }, 50);
+    return f;
+  }
+  function fecharFolha() {
+    document.getElementById('folha').hidden = true;
+    document.getElementById('folha-fundo').hidden = true;
+    if (aoFecharFolha) { var fn = aoFecharFolha; aoFecharFolha = null; fn(); }
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !document.getElementById('folha').hidden) fecharFolha(); });
+
+  /* Aviso no pé da tela, com Desfazer opcional */
+  var temporizador = null;
+  function aviso(texto, opcoes) {
+    opcoes = opcoes || {};
+    var a = document.getElementById('aviso');
+    a.className = 'aviso' + (opcoes.erro ? ' erro' : '');
+    a.innerHTML = '<span>' + escapar(texto) + '</span>' + (opcoes.desfazer ? '<button type="button">Desfazer</button>' : '');
+    a.hidden = false;
+    if (opcoes.desfazer) a.querySelector('button').onclick = function () { a.hidden = true; opcoes.desfazer(); };
+    clearTimeout(temporizador);
+    temporizador = setTimeout(function () { a.hidden = true; }, opcoes.desfazer ? 7000 : 4000);
+  }
+
+  return { escapar: escapar, dinheiro: dinheiro, SETA: SETA, etiquetaEstimativa: etiquetaEstimativa, vazio: vazio,
+    abrirFolha: abrirFolha, fecharFolha: fecharFolha, aviso: aviso };
+})();
+</script>

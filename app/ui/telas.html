@@ -1,0 +1,42 @@
+<script>
+/* Telas que ainda não existem mostram o que fazer e quando chegam. */
+var telasSimples = {
+  hoje: function (alvo) {
+    var hora = new Date().getHours();
+    var saudacao = hora < 12 ? 'Bom dia' : hora < 18 ? 'Boa tarde' : 'Boa noite';
+    alvo.innerHTML = '<h1>' + saudacao + ', Lp</h1>' +
+      ui.vazio('Nada para hoje ainda', 'Aqui vão aparecer os follow-ups do dia, os leads sem resposta há mais de 4 h (em vermelho) e as visitas da semana. Chega na Fase 4 (CRM).',
+        '<p><button class="botao botao-principal" data-ir="config">Conferir preços e regras</button></p>');
+  },
+  funil: function (alvo) {
+    alvo.innerHTML = '<h1>Funil</h1>' + ui.vazio('Funil vazio', 'As colunas novo → qualificado → … → pós-venda, com o botão "Mover para…", chegam na Fase 4.');
+  },
+  novo: function (alvo) {
+    alvo.innerHTML = '<h1>Novo lead</h1>' + ui.vazio('Cadastro rápido chega na Fase 4', 'Nome, telefone (+1), origem, idioma e produto, em menos de 30 segundos.');
+  },
+  financeiro: function (alvo) {
+    alvo.innerHTML = '<h1>Financeiro</h1>' + ui.vazio('Ainda sem lançamentos', 'Despesas com foto do recibo, cronômetro e orçado × real entram na Fase 7. A separação de imposto, reserva e reinvestimento já está em Configurações → Regras → Dinheiro.',
+      '<p><button class="botao botao-secundario" data-ir="config">Ver as porcentagens</button></p>');
+  },
+  mais: function (alvo) {
+    var itens = [
+      ['config', 'Configurações', 'Preços, regras, mensagens e dados da empresa', true],
+      ['ferramentas', 'Ferramentas', 'Faixa rápida, 3 opções, pós-venda, rota do dia e cópia de segurança', true],
+      ['calculadora', 'Calculadora', 'Chega na Fase 2', false],
+      ['painel', 'Painel', 'Os 6 indicadores · Fase 7', false]
+    ];
+    alvo.innerHTML = '<h1>Mais</h1><ul class="lista cartao">' + itens.map(function (i) {
+      return '<li><button class="item" ' + (i[3] ? 'data-ir="' + i[0] + '"' : 'disabled style="opacity:.55"') + '>' +
+        '<span class="item-texto"><span class="item-titulo">' + i[1] + '</span><span class="item-detalhe" style="display:block">' + i[2] + '</span></span>' +
+        (i[3] ? ui.SETA : '') + '</button></li>';
+    }).join('') + '</ul><p class="rodape-info">O Corte aparece aqui quando você ativar a garagem equipada (Estágio 3).</p>' +
+      (api.modo === 'navegador' ? '<h2>Teste no navegador</h2><div class="cartao" style="padding:16px"><p style="margin-top:0">Os dados deste teste ficam só neste navegador. Recomeçar volta todos os preços e regras para o plano.</p>' +
+        '<button class="botao botao-secundario botao-largo" id="recomecar">Recomeçar os dados de teste</button></div>' : '');
+    var b = alvo.querySelector('#recomecar');
+    if (b) b.onclick = function () {
+      if (b.getAttribute('data-certeza')) { armazem().recomecar(); location.reload(); return; }
+      b.setAttribute('data-certeza', '1'); b.textContent = 'Toque de novo para confirmar'; b.style.borderColor = 'var(--perigo)';
+    };
+  }
+};
+</script>

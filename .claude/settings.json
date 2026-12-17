@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(npm install:*)",
+      "Bash(npm i:*)",
+      "Bash(npx:*)",
+      "Bash(rm:*)",
+      "Bash(git rm:*)",
+      "Bash(git push:*)",
+      "Bash(clasp push:*)",
+      "Bash(clasp deploy:*)",
+      "Bash(clasp undeploy:*)"
+    ],
+    "deny": [
+      "Read(**/.clasprc.json)"
+    ]
+  }
+}

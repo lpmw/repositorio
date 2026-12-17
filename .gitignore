@@ -1,29 +1,22 @@
+# Credenciais e login do clasp: NUNCA no Git
+.clasprc.json
+**/.clasprc.json
+credenciais*
+*.token
+.env*
 
-# =========================
-# Operating System Files
-# =========================
+# Rascunhos do Claude e exportações de clientes
+saidas/
+exportacoes/
+*.csv.export
 
-# OSX
-# =========================
+# Dados do modo local (copiados do seed na 1ª abertura)
+dev/dados-locais.json
 
+# Sistema
 .DS_Store
-.AppleDouble
-.LSOverride
+Thumbs.db
+node_modules/
 
-# Thumbnails
-._*
-
-# Files that might appear in the root of a volume
-.DocumentRevisions-V100
-.fseventsd
-.Spotlight-V100
-.TemporaryItems
-.Trashes
-.VolumeIcon.icns
-
-# Directories potentially created on remote AFP share
-.AppleDB
-.AppleDesktop
-Network Trash Folder
-Temporary Items
-.apdisk
+# Cópias de segurança do modo local
+dev/copias/

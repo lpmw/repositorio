@@ -1,0 +1,257 @@
+<script>
+/* Tela Configurações: editar Regras e Preços. */
+var telaConfig = (function () {
+  var estado = { aba: 'regras', busca: '', dados: null };
+
+  var ROTULO_TIPO = { pct: '%', dinheiro: '$' };
+
+  function mostrarValorRegra(r) {
+    var t = valorParaTela(r.tipo, r.valor);
+    if (r.tipo === 'pct') return t + '%';
+    if (r.tipo === 'dinheiro') return ui.dinheiro(r.valor);
+    if (r.tipo === 'lista') return t + ' dias';
+    return t;
+  }
+
+  function taxaDe(p) {
+    var r = (estado.dados.regras || []).filter(function (x) { return x.chave === p.taxa; })[0];
+    return r ? r.valor : null;
+  }
+
+  function resumoPreco(p) {
+    var partes = [];
+    if (Number(p.materiais) > 0) partes.push('material ' + ui.dinheiro(p.materiais));
+    partes.push(valorParaTela('numero', p.horas) + ' h');
+    partes.push('taxa ' + ui.dinheiro(taxaDe(p)) + '/h');
+    if (p.preco_fixo !== null && p.preco_fixo !== undefined && p.preco_fixo !== '') partes.push('preço fixo ' + ui.dinheiro(p.preco_fixo));
+    return partes.join(' · ');
+  }
+
+  function render(alvo) {
+    if (!estado.dados) {
+      alvo.innerHTML = '<h1>Configurações</h1><div class="carregando">Carregando preços e regras…</div>';
+      return;
+    }
+    var abas = [['regras', 'Regras'], ['precos', 'Preços'], ['mensagens', 'Mensagens'], ['empresa', 'Empresa']];
+    var h = '<h1>Configurações</h1>' +
+      '<p class="sub">Toque num número para mudar. O que está em <span class="etiqueta etiqueta-estimativa">estimativa</span> ainda precisa da sua confirmação.</p>' +
+      '<div class="abas" role="tablist">' + abas.map(function (a) {
+        return '<button class="aba" role="tab" data-aba="' + a[0] + '" aria-selected="' + (estado.aba === a[0]) + '">' + a[1] + '</button>';
+      }).join('') + '</div>';
+
+    if (estado.aba === 'regras') h += renderRegras();
+    else if (estado.aba === 'precos') h += renderPrecos();
+    else h += ui.vazio(estado.aba === 'mensagens' ? 'Modelos de mensagem EN/PT' : 'Dados da empresa',
+      'Chega na Fase 4 (CRM), junto com o WhatsApp e o e-mail das 7h.');
+
+    h += '<p class="rodape-info">Atualizado ' + new Date(estado.dados.lidoEm).toLocaleString('pt-BR') + '</p>';
+    alvo.innerHTML = h;
+
+    alvo.querySelectorAll('[data-aba]').forEach(function (b) {
+      b.onclick = function () { estado.aba = b.getAttribute('data-aba'); render(alvo); };
+    });
+    ligarItens(alvo);
+    var busca = alvo.querySelector('.busca');
+    if (busca) busca.oninput = function () {
+      estado.busca = busca.value;
+      var lista = alvo.querySelector('#lista-precos');
+      lista.innerHTML = listaPrecosHtml();
+      ligarItens(lista, alvo);
+    };
+  }
+
+  /** Liga os toques nos itens de regra e preço dentro de "onde". */
+  function ligarItens(onde, alvo) {
+    alvo = alvo || onde;
+    onde.querySelectorAll('[data-regra]').forEach(function (b) {
+      b.onclick = function () { editarRegra(b.getAttribute('data-regra'), alvo); };
+    });
+    onde.querySelectorAll('[data-preco]').forEach(function (b) {
+      b.onclick = function () { editarPreco(b.getAttribute('data-preco'), alvo); };
+    });
+  }
+
+  function agrupar(linhas, campo) {
+    var grupos = [], porNome = {};
+    linhas.forEach(function (l) {
+      var g = l[campo] || 'Outros';
+      if (!porNome[g]) { porNome[g] = []; grupos.push(g); }
+      porNome[g].push(l);
+    });
+    return grupos.map(function (g) { return { nome: g, linhas: porNome[g] }; });
+  }
+
+  function renderRegras() {
+    return '<div class="grade-2">' + agrupar(estado.dados.regras, 'grupo').map(function (g) {
+      return '<div><h2>' + ui.escapar(g.nome) + '</h2><ul class="lista cartao">' + g.linhas.map(function (r) {
+        return '<li><button class="item" data-regra="' + ui.escapar(r.chave) + '">' +
+          '<span class="item-texto"><span class="item-titulo">' + ui.escapar(r.descricao) + '</span>' + ui.etiquetaEstimativa(r) + '</span>' +
+          '<span class="item-valor">' + ui.escapar(mostrarValorRegra(r)) + '</span>' + ui.SETA + '</button></li>';
+      }).join('') + '</ul></div>';
+    }).join('') + '</div>';
+  }
+
+  /** Tira acentos e maiúsculas: "Prateleira" acha "prateléira" e vice-versa. */
+  function normalizar(t) {
+    return String(t == null ? '' : t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
+  function renderPrecos() {
+    return '<input class="busca" type="search" placeholder="Buscar código ou nome (ex.: G3, closet)" value="' + ui.escapar(estado.busca) + '" aria-label="Buscar preço">' +
+      '<div id="lista-precos">' + listaPrecosHtml() + '</div>';
+  }
+
+  function listaPrecosHtml() {
+    var termo = normalizar(estado.busca.trim());
+    var linhas = estado.dados.precos.filter(function (p) {
+      return !termo || normalizar(p.codigo + ' ' + p.nome + ' ' + p.categoria).indexOf(termo) > -1;
+    });
+    if (!linhas.length) return ui.vazio('Nada encontrado', 'Tente outro código ou nome. A tabela tem serviços (S), prateleiras (P), garagem (G) e closet (C).');
+    return '<div class="grade-2">' + agrupar(linhas, 'categoria').map(function (g) {
+      return '<div><h2>' + ui.escapar(g.nome) + '</h2><ul class="lista cartao">' + g.linhas.map(function (p) {
+        return '<li><button class="item" data-preco="' + ui.escapar(p.codigo) + '">' +
+          '<span class="codigo">' + ui.escapar(p.codigo) + '</span>' +
+          '<span class="item-texto"><span class="item-titulo">' + ui.escapar(p.nome) + '</span>' + ui.etiquetaEstimativa(p) +
+          '<span class="item-detalhe" style="display:block">' + ui.escapar(resumoPreco(p)) + '</span></span>' + ui.SETA + '</button></li>';
+      }).join('') + '</ul></div>';
+    }).join('') + '</div>';
+  }
+
+  function campoHtml(id, rotulo, tipo, valor, dica) {
+    var prefixo = tipo === 'dinheiro' || tipo === 'dinheiro_ou_vazio' ? '<span class="campo-prefixo">$</span>' : '';
+    var sufixo = tipo === 'pct' ? '<span class="campo-sufixo">%</span>' : '';
+    var modo = tipo === 'texto' || tipo === 'lista' ? 'text' : 'decimal';
+    return '<label class="campo"><span class="campo-rotulo">' + ui.escapar(rotulo) + '</span>' +
+      '<span class="campo-entrada' + (prefixo ? ' com-prefixo' : '') + (sufixo ? ' com-sufixo' : '') + '">' + prefixo +
+      '<input id="' + id + '" inputmode="' + modo + '" autocomplete="off" value="' + ui.escapar(valorParaTela(tipo, valor)) + '">' + sufixo + '</span>' +
+      (dica ? '<span class="campo-dica">' + dica + '</span>' : '') +
+      '<span class="campo-erro" data-erro-de="' + id + '" hidden></span></label>';
+  }
+
+  function marcarHtml(linha) {
+    return '<label class="marcar"><input type="checkbox" id="f-confirmado"' + (linha.estimativa ? '' : ' checked') + '> Confirmei este número (tira o "estimativa")</label>';
+  }
+
+  function botoesHtml() {
+    return '<div class="folha-botoes"><button type="button" class="botao botao-secundario" data-acao="cancelar">Cancelar</button>' +
+      '<button type="submit" class="botao botao-principal" data-acao="salvar">Salvar</button></div>';
+  }
+
+  function mostrarErro(folha, id, texto) {
+    var e = folha.querySelector('[data-erro-de="' + id + '"]');
+    e.textContent = texto; e.hidden = false;
+    e.parentNode.querySelector('.campo-entrada').classList.add('invalido');
+  }
+
+  function atualizarLinha(lista, campo, linha) {
+    for (var i = 0; i < lista.length; i++) if (lista[i][campo] === linha[campo]) lista[i] = linha;
+    api.cache.gravar('config', estado.dados);
+  }
+
+  function editarRegra(chave, alvo) {
+    var r = estado.dados.regras.filter(function (x) { return x.chave === chave; })[0];
+    var dicas = { pct: 'Digite em porcentagem: 10 = 10%.', dinheiro: 'Em dólar. Pode usar vírgula: 1,45.', lista: 'Dias separados por vírgula, ex.: 3, 7, 10.', numero: 'Pode usar vírgula: 0,25.' };
+    var folha = ui.abrirFolha('<form>' +
+      '<h3>' + ui.escapar(r.descricao) + '</h3>' +
+      campoHtml('f-valor', 'Valor', r.tipo, r.valor, dicas[r.tipo]) +
+      marcarHtml(r) +
+      '<p class="fonte">Origem: ' + ui.escapar(r.fonte || '—') + ' · nome na planilha: <b>' + ui.escapar(r.chave) + '</b></p>' +
+      botoesHtml() + '</form>');
+    folha.querySelector('[data-acao="cancelar"]').onclick = ui.fecharFolha;
+    folha.querySelector('form').onsubmit = function (ev) {
+      ev.preventDefault();
+      var texto = folha.querySelector('#f-valor').value;
+      var confirmado = folha.querySelector('#f-confirmado').checked;
+      var v = validarRegra(r.tipo, texto);
+      if (!v.ok) return mostrarErro(folha, 'f-valor', v.erro);
+      var mudouValor = String(v.valor) !== String(r.valor);
+      var mudouConf = confirmado === !!r.estimativa;
+      if (!mudouValor && !mudouConf) return ui.fecharFolha();
+      salvando(folha, true);
+      api.chamar('salvarRegraTudo', chave, mudouValor ? texto : null, mudouConf ? confirmado : null).then(checar).then(function (res) {
+        atualizarLinha(estado.dados.regras, 'chave', res.linha);
+        ui.fecharFolha(); render(alvo);
+        ui.aviso('Salvo: ' + mostrarValorRegra(res.linha), { desfazer: function () {
+          desfazerRegra(chave, res.anterior, mudouValor, mudouConf, alvo);
+        } });
+      }).catch(function (e) { salvando(folha, false); ui.aviso(e.message, { erro: true }); });
+    };
+  }
+
+  function desfazerRegra(chave, anterior, mudouValor, mudouConf, alvo) {
+    var r = estado.dados.regras.filter(function (x) { return x.chave === chave; })[0];
+    api.chamar('salvarRegraTudo', chave, mudouValor ? valorParaTela(r.tipo, anterior.valor) : null,
+      mudouConf ? !anterior.estimativa : null).then(checar).then(function (res) {
+      atualizarLinha(estado.dados.regras, 'chave', res.linha); render(alvo); ui.aviso('Desfeito.');
+    }).catch(function (e) { ui.aviso(e.message, { erro: true }); });
+  }
+
+  function editarPreco(codigo, alvo) {
+    var p = estado.dados.precos.filter(function (x) { return x.codigo === codigo; })[0];
+    var folha = ui.abrirFolha('<form>' +
+      '<h3><span class="codigo">' + ui.escapar(p.codigo) + '</span> ' + ui.escapar(p.categoria) + '</h3>' +
+      campoHtml('f-nome', 'Nome', 'texto', p.nome) +
+      campoHtml('f-materiais', 'Custo dos materiais (preço da loja, com imposto)', 'dinheiro', p.materiais, 'Sem os 10% de consumíveis: a Calculadora soma.') +
+      campoHtml('f-horas', 'Horas de trabalho', 'numero', p.horas, '0,25 = 15 min · 1,5 = 1 h 30') +
+      campoHtml('f-preco_fixo', 'Preço fixo (opcional)', 'dinheiro_ou_vazio', p.preco_fixo, 'Deixe vazio para a Calculadora usar a fórmula.') +
+      '<p class="fonte">Taxa por hora: ' + ui.dinheiro(taxaDe(p)) + ' (regra <b>' + ui.escapar(p.taxa) + '</b>, muda em Regras)<br>Origem: ' + ui.escapar(p.fonte || '—') + '</p>' +
+      marcarHtml(p) + botoesHtml() + '</form>');
+    folha.querySelector('[data-acao="cancelar"]').onclick = ui.fecharFolha;
+    folha.querySelector('form').onsubmit = function (ev) {
+      ev.preventDefault();
+      var mudancas = [], temErro = false;
+      ['nome', 'materiais', 'horas', 'preco_fixo'].forEach(function (campo) {
+        var texto = folha.querySelector('#f-' + campo).value;
+        var v = validarCampoPreco(campo, texto);
+        if (!v.ok) { temErro = true; return mostrarErro(folha, 'f-' + campo, v.erro); }
+        var atual = p[campo] === undefined ? null : p[campo];
+        if (String(v.valor) !== String(atual)) mudancas.push({ campo: campo, texto: texto, anterior: atual });
+      });
+      if (temErro) return;
+      var confirmado = folha.querySelector('#f-confirmado').checked;
+      var mudouConf = confirmado === !!p.estimativa;
+      if (!mudancas.length && !mudouConf) return ui.fecharFolha();
+      var estimativaAntes = p.estimativa, campos = {};
+      mudancas.forEach(function (m) { campos[m.campo] = m.texto; });
+      salvando(folha, true);
+      api.chamar('salvarPrecoTudo', codigo, campos, mudouConf ? confirmado : null).then(checar).then(function (res) {
+        atualizarLinha(estado.dados.precos, 'codigo', res.linha);
+        ui.fecharFolha(); render(alvo);
+        ui.aviso('Salvo: ' + codigo, { desfazer: function () { desfazerPreco(codigo, mudancas, mudouConf ? estimativaAntes : null, alvo); } });
+      }).catch(function (e) { salvando(folha, false); ui.aviso(e.message, { erro: true }); });
+    };
+  }
+
+  function desfazerPreco(codigo, mudancas, estimativaAntes, alvo) {
+    var campos = {};
+    mudancas.forEach(function (m) { campos[m.campo] = valorParaTela(CAMPOS_PRECO[m.campo], m.anterior); });
+    api.chamar('salvarPrecoTudo', codigo, campos, estimativaAntes !== null ? !estimativaAntes : null).then(checar).then(function (res) {
+      atualizarLinha(estado.dados.precos, 'codigo', res.linha); render(alvo); ui.aviso('Desfeito.');
+    }).catch(function (e) { ui.aviso(e.message, { erro: true }); });
+  }
+
+  function checar(res) {
+    if (!res || !res.ok) throw new Error(res && res.erro || 'Não foi possível salvar.');
+    return res;
+  }
+
+  function salvando(folha, sim) {
+    var b = folha.querySelector('[data-acao="salvar"]');
+    b.disabled = sim; b.textContent = sim ? 'Salvando…' : 'Salvar';
+  }
+
+  /** Abre com o cache (na hora) e busca a versão nova em seguida. */
+  function abrir(alvo) {
+    estado.dados = estado.dados || api.cache.ler('config');
+    render(alvo);
+    api.chamar('obterConfiguracao').then(function (res) {
+      if (!res || !res.ok) throw new Error(res && res.erro || 'Não consegui ler a configuração.');
+      estado.dados = res;
+      api.cache.gravar('config', res);
+      if (app.telaAtual() === 'config') render(alvo);
+    }).catch(function (e) { ui.aviso(e.message, { erro: true }); });
+  }
+
+  return { abrir: abrir };
+})();
+</script>
