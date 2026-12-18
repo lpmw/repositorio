@@ -176,6 +176,8 @@ O Lp revisa e envia cada mensagem; nada sai sozinho.
   - Não cobre: mau uso, peso acima do informado, umidade/infiltração, mudança feita por terceiros.
 - **Exclusões (sempre na proposta):** elétrica, hidráulica, paredes (drywall, reboco, reforço estrutural), pintura de paredes, retirada de closet ou armário antigo (cobrada à parte por hora), descarte de entulho que não seja do próprio serviço, mover móveis pesados, licenças e aprovação de condomínio/HOA.
 - Termo de aceite de instalação assinado no fim.
+- **Escopo fechado:** o que não está escrito na proposta não está incluído. Mudança depois do aceite só por escrito, com novo preço e novo prazo.
+- **Produção só com sinal pago.** Produto sob medida não pode ser devolvido depois que a produção começa. Se o cliente cancelar, o sinal cobre o material já comprado e as horas já feitas [A] (confirmar a redação com advogado).
 - Avisos fixos: "contrato-modelo pendente de revisão por advogado" e aviso de licença (seção 12).
 
 ## 8. Os 6 indicadores (Painel)
@@ -224,6 +226,8 @@ Preços em faixa **[E]** (estimativa, confirmar na loja; comprar usado quando po
 | 3 | Coletor de pó, bancada de montagem fixa, coladeira de borda manual, estoque mínimo de chapas, reboque ou van | $2.000–$6.000 |
 | 4 | Oficina: CNC ou seccionadora, equipe | a planejar |
 
+Lista detalhada com modelo, preço e fornecedores de Orlando: `docs/doc-antigo-aproveitado.md` (vinda do documento antigo do Lp).
+
 Antes de usar a garagem como oficina: checar regras do condomínio/HOA, barulho e horário, e "home occupation" da prefeitura/condado [A].
 
 ## 12. Avisos de licença e imposto (Flórida)
@@ -245,7 +249,7 @@ Regras para o sistema (aba Regras):
 ## 13. Perguntas abertas para o Lp
 
 1. Experiência prática em marcenaria e montagem (nunca fez / já fez em casa / já trabalhou).
-2. Ferramentas que já tem.
+2. Ferramentas que já tem. (Já tem o combo DeWalt DCK225D2 com 2 baterias; falta saber o resto.)
 3. Orçamento inicial para ferramentas e seguro.
 4. Veículo (carro, SUV, picape?) e se cabe chapa 4×8.
 5. Garagem: tamanho, tomada 220 V, HOA.
