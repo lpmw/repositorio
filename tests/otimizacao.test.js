@@ -44,7 +44,7 @@ test('salvarPrecoTudo grava vários campos de uma vez e devolve os anteriores', 
   const r = app.salvarPrecoTudo('G3', { materiais: '325,50', horas: '3' }, true);
   assert.strictEqual(r.ok, true);
   assert.strictEqual(gravacoes.n, 1);
-  assert.strictEqual(r.anterior.materiais, 310);
+  assert.strictEqual(r.anterior.materiais, 380);
   const g3 = lerArquivo(arquivo)['Preços'].find(p => p.codigo === 'G3');
   assert.strictEqual(g3.materiais, 325.5);
   assert.strictEqual(g3.horas, 3);
@@ -59,7 +59,7 @@ test('salvarPrecoTudo não grava nada se um campo estiver errado', () => {
   assert.strictEqual(r.ok, false);
   assert.strictEqual(r.campo, 'horas');
   assert.strictEqual(gravacoes.n, 0);
-  assert.strictEqual(lerArquivo(arquivo)['Preços'].find(p => p.codigo === 'G3').materiais, 310);
+  assert.strictEqual(lerArquivo(arquivo)['Preços'].find(p => p.codigo === 'G3').materiais, 380);
   assert.strictEqual(app.salvarPrecoTudo('G3', { taxa: '1' }, null).ok, false);
 });
 

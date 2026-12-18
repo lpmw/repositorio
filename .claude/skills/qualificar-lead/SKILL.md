@@ -13,7 +13,7 @@ Transformar a mensagem de um possível cliente em: classificação, o que falta 
 - Opcional: origem (Nextdoor, Google…), e o JSON do lead se ele já existe ("Copiar para o Claude").
 
 ## Passos
-1. Leia `_compartilhado/seed/precos.json` e `_compartilhado/seed/regras.json`. Se o Lp colou Preços/Regras mais novos do app, use esses. Leia `docs/formato-json.md` (tipo `lead`).
+1. Leia `_compartilhado/seed/precos.json` e `_compartilhado/seed/regras.json`. Se o Lp colou Preços/Regras mais novos do app, use esses. Leia `docs/sistema/formato-json.md` (tipo `lead`).
 2. Identifique: nome, telefone (converta para `+1XXXXXXXXXX`), e-mail, cidade, idioma da mensagem, origem.
 3. Ligue o pedido aos códigos de Preços (S, P, G, C). Mais de um código é normal. Se não encaixa em nenhum, diga e não invente preço.
 4. Faixa de preço = soma dos preços dos códigos, no menor e no maior cenário razoável; respeite `minimo_visita`. Marque `"estimativa": true`.
@@ -23,7 +23,7 @@ Transformar a mensagem de um possível cliente em: classificação, o que falta 
    - Elétrica, hidráulica, parede, drywall, pintura de parede: "fora do escopo".
    - Faixa máxima ≥ `alerta_valor_contrato` ($2.500): "pode passar de $2.500: confirmar licença antes de fechar".
 7. `faltando`: só o que impede um pré-orçamento (foto, medidas, prazo, bairro). No máximo 3 itens.
-8. Escreva a 1ª resposta a partir do modelo da seção 6 do `docs/plano-negocio.md`, curta (até 4 linhas), simpática, com no máximo 2 perguntas. Duas versões: `en` e `pt`. Assine como Lp.
+8. Escreva a 1ª resposta a partir do modelo da seção 6 do `docs/negocio/plano-negocio.md`, curta (até 4 linhas), simpática, com no máximo 2 perguntas. Duas versões: `en` e `pt`. Assine como Lp.
 9. Mostre ao Lp, nesta ordem: resumo em 1 frase, temperatura, faixa, alertas, a resposta no idioma do cliente, e o bloco JSON.
 
 ## Saída

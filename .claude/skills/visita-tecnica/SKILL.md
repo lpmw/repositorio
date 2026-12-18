@@ -13,7 +13,7 @@ Organizar as notas soltas da visita numa ficha de medição completa e apontar o
 - O JSON do lead (para pegar `lead_id` e os produtos).
 
 ## Passos
-1. Leia `docs/formato-json.md` (tipo `ficha`) e o JSON do lead.
+1. Leia `docs/sistema/formato-json.md` (tipo `ficha`) e o JSON do lead.
 2. Converta tudo para **polegadas** (10'2" = 122; 3/8" = 0.375). Mostre a conversão quando a nota era ambígua.
 3. Nomeie as paredes A, B, C… no sentido horário a partir da porta, se o Lp não nomeou.
 4. Preencha a checklist: larguras, alturas, profundidades, rodapé, tomadas, interruptores, encanamento, esquadro e prumo, acesso, piso.

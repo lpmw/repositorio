@@ -1,6 +1,6 @@
 # Plano consolidado · Wong Cabinets & Closets
 
-Versão 1.1 · 10/12/2026 · documento de **contexto**. Números e regras oficiais ficam em `docs/plano-negocio.md`; se os dois discordarem, vale o plano-negocio.
+Versão 1.1 · 10/12/2026 · documento de **contexto**. Números e regras oficiais ficam em `docs/negocio/plano-negocio.md`; se os dois discordarem, vale o plano-negocio.
 
 ---
 

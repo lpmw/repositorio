@@ -43,7 +43,7 @@ deslocamento     = max(0, milhas_ida − milhas_grátis) × valor_milha
 subtotal_visita  = soma dos preço_base de todos os itens da mesma visita
 preço_final      = arredondar_para_cima_5( max(subtotal_visita, mínimo_visita) ) + deslocamento
 lucro_bruto      = preço_final − custo_material − deslocamento
-receita_por_hora = (preço_final − custo_material) ÷ (horas + horas_deslocamento)
+receita_por_hora = (preço_final − custo_material − deslocamento) ÷ (horas + horas_deslocamento)   ← sem o deslocamento (decisão do Lp, 18/12/2026)
 ```
 
 Regras da fórmula:
@@ -100,10 +100,10 @@ Medidas padrão; a Calculadora ajusta por medida. Materiais = preço de loja **[
 | P1-48 | Prateleira flutuante 48"×10"×1,5" com suporte oculto | $55 | $60,50 | 2,25 | $65 | **$225** | 73% | $73 |
 | P2 | Estante de garagem 8 ft × 24" × 4 níveis (2×4 + compensado) | $190 | $209,00 | 5,0 | $65 | **$590** | 65% | $76 |
 | P3 | Par de prateleiras simples 48" com mão-francesa | $45 | $49,50 | 1,5 | $65 | **$160** | 69% | $74 |
-| G1 | Armário de garagem base 36"L×24"P×34"A, 2 portas | $210 | $231,00 | 7,0 | $75 | **$815** | 72% | $83 |
-| G2 | Armário de garagem suspenso 36"L×12"P×30"A, 2 portas | $130 | $143,00 | 5,0 | $75 | **$555** | 74% | $82 |
-| G3 | Armário de garagem alto 36"L×24"P×84"A, 2 portas, 4 prateleiras | $310 | $341,00 | 10,0 | $75 | **$1.180** | 71% | $84 |
-| C1 | Closet reach-in 6 ft (torre central 24", 2 cabideiros, prateleira superior) em melamina branca 3/4" | $280 | $308,00 | 11,0 | $75 | **$1.210** | 75% | $82 |
+| G1 | Armário de garagem base 36"L×24"P×34"A, 2 portas | $250 | $275,00 | 7,0 | $75 | **$870** | 68% | $85 |
+| G2 | Armário de garagem suspenso 36"L×12"P×30"A, 2 portas | $180 | $198,00 | 5,0 | $75 | **$625** | 68% | $85 |
+| G3 | Armário de garagem alto 36"L×24"P×84"A, 2 portas, 4 prateleiras | $380 | $418,00 | 10,0 | $75 | **$1.275** | 67% | $86 |
+| C1 | Closet reach-in 6 ft (torre central 24", 2 cabideiros, prateleira superior) em melamina branca 3/4" | $270 | $297,00 | 11,0 | $75 | **$1.200** | 75% | $82 |
 | C+ | Cada ft a mais de closet | $40 | $44,00 | 1,5 | $75 | **$170** | 74% | $84 |
 | C+ | Gaveta extra (corrediça telescópica) | $35 | $38,50 | 1,25 | $75 | **$145** | 73% | $85 |
 
@@ -113,16 +113,16 @@ Regras de medida:
 - **Retirada de closet ou armário antigo:** $65/h, estimar 1 h por 6 ft [E].
 
 Comparação com o mercado:
-- Closet: sistemas de parede custam $140–$240 por ft linear e reach-in $500–$2.500 [F9]; instalação de reach-in em Orlando $1.068–$2.135 [F3]. C1 sai a ~$202/ft: no meio da faixa.
+- Closet: sistemas de parede custam $140–$240 por ft linear e reach-in $500–$2.500 [F9]; instalação de reach-in em Orlando $1.068–$2.135 [F3]. C1 sai a ~$200/ft: no meio da faixa.
 - Armário de garagem: $500–$2.500 por armário instalado [F8]. G1–G3 ficam na parte de baixo/meio.
 - Grandes concorrentes de closet em Orlando: Closet Factory, California Closets, Inspired Closets [F10] (preço só por orçamento).
 
 Detalhe do material (para a Calculadora e para o Corte):
 
-- **G3 armário alto (peça de teste da Fase 9):** 3 chapas compensado 3/4" 4×8 (~$65 cada [E]), 1 chapa 1/4" para fundo (~$35 [E]), 4 dobradiças ($20), 2 puxadores ($10), fita de borda ($15), verniz/poliuretano ($25), parafusos ($10). Peças: 2 laterais 23¼"×84", 1 base e 1 topo 34½"×23¼", 4 prateleiras 34⅜"×22", 1 fundo 35¼"×83¼" (1/4"), 2 portas 17⅞"×83", 1 rodapé 34½"×4". Veio vertical nas laterais e portas.
-- **G1 base:** 2 chapas 3/4" ($130), dobradiças ($20), puxadores ($10), fita ($10), acabamento ($20), parafusos ($10), pés niveladores ($10).
-- **G2 suspenso:** 1,5 chapa 3/4" e fundo 1/4" (~$100), ferragens e acabamento (~$30).
-- **C1 closet:** 4 chapas melamina branca 3/4" (~$55 cada [E]), fita ($15), varões e suportes ($25), trilho/parafusos ($20).
+- **G3 armário alto (peça de teste da Fase 9):** 3 chapas compensado 3/4" 4×8 de bétula (~$85 cada com imposto [R3]), 1 chapa 1/4" para fundo (~$45 [R3]), 4 dobradiças ($20), 2 puxadores ($10), fita de borda ($15), verniz/poliuretano ($25), parafusos ($10). Peças: 2 laterais 23¼"×84", 1 base e 1 topo 34½"×23¼", 4 prateleiras 34⅜"×22", 1 fundo 35¼"×83¼" (1/4"), 2 portas 17⅞"×83", 1 rodapé 34½"×4". Veio vertical nas laterais e portas.
+- **G1 base:** 2 chapas 3/4" ($170), dobradiças ($20), puxadores ($10), fita ($10), acabamento ($20), parafusos ($10), pés niveladores ($10).
+- **G2 suspenso:** 1,5 chapa 3/4" e fundo 1/4" (~$150), ferragens e acabamento (~$30).
+- **C1 closet:** 4 chapas melamina branca 3/4" (~$52 cada com imposto [R3]), fita ($15), varões e suportes ($25), trilho/parafusos ($20).
 - **P2 estante:** ~14 caibros 2×4×8 (~$5 cada [E]), 3 chapas 23/32" (~$35 cada [E]), parafusos ($15).
 
 Limite de valor por contrato: ver seção 12 (aviso de licença). Conjuntos grandes (ex.: G1+G2+G3 juntos) podem passar de $2.500.

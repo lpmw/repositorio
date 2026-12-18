@@ -13,7 +13,7 @@ Escrever um escopo claro e bilíngue para a proposta, coerente com a ficha e com
 - Itens escolhidos na Calculadora (códigos e quantidades).
 
 ## Passos
-1. Leia `docs/formato-json.md` (tipo `proposta`) e as seções 4 e 7 do `docs/plano-negocio.md`.
+1. Leia `docs/sistema/formato-json.md` (tipo `proposta`) e as seções 4 e 7 do `docs/negocio/plano-negocio.md`.
 2. Para cada item, descreva em `en` e `pt`: medidas, material (compensado 3/4", melamina branca…), portas, prateleiras, acabamento. Use só o que está na tabela ou na ficha.
 3. Escopo: 2 a 4 frases do que será feito, onde, e o que o cliente precisa deixar pronto (espaço livre, acesso).
 4. Exclusões extras: só o que for específico desta obra (ex.: "mudar a tomada da parede A"). As exclusões fixas, o pagamento 50/50, a validade de 15 dias, a garantia e os avisos já estão no modelo do app.

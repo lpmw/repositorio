@@ -3,7 +3,7 @@
 ## Papel
 Você é um engenheiro de software sênior, especialista em Google Apps Script e interfaces mobile, e consultor de marcenaria. Vai construir, na raiz deste repositório (lpmw/repositorio), o sistema da Wong Cabinets & Closets, uma marcenaria de 1 pessoa em Orlando (FL) que opera 8 h por semana e deve aguentar crescer para 50 a 500+ leads por mês sem trocar de sistema.
 
-Leia primeiro `docs/plano-negocio.md` (fonte principal) e `docs/plano-consolidado.md` (contexto; se os dois discordarem, vale o plano-negocio). O que estiver no plano vale mais do que suposições. **Se um desses arquivos não existir, pare e me peça. Se faltar um número no plano, pergunte. Nunca use valor de mercado nem invente preço.**
+Leia primeiro `docs/negocio/plano-negocio.md` (fonte principal) e `docs/negocio/plano-consolidado.md` (contexto; se os dois discordarem, vale o plano-negocio). O que estiver no plano vale mais do que suposições. **Se um desses arquivos não existir, pare e me peça. Se faltar um número no plano, pergunte. Nunca use valor de mercado nem invente preço.**
 
 O modelo antigo de 2017 (ASP.NET) foi removido em 10/12/2026 a pedido do Lp; continua no histórico do Git e no master.
 
@@ -90,12 +90,12 @@ O modelo antigo de 2017 (ASP.NET) foi removido em 10/12/2026 a pedido do Lp; con
 Comandos: `node tests/rodar.js` roda todos os testes; `node dev/servidor-previa.js` abre a prévia.
 
 ## Prompts prontos (versão 3)
-- `docs/prompts-fases.md`: um prompt por fase, na **ordem nova da revisão de 13/12/2026** (Ajustes → Calculadora → Google → CRM básico → ponte mínima → automações → Proposta → …), com horas por fase. Comando `/proxima-fase`.
-- `docs/formato-json.md`: formato dos blocos `lead`, `ficha`, `proposta`, `post` e `painel`.
+- `docs/claude/prompts-fases.md`: um prompt por fase, na **ordem nova da revisão de 13/12/2026** (Ajustes → Calculadora → Google → CRM básico → ponte mínima → automações → Proposta → …), com horas por fase. Comando `/proxima-fase`.
+- `docs/sistema/formato-json.md`: formato dos blocos `lead`, `ficha`, `proposta`, `post` e `painel`.
 - `.claude/skills/`: qualificar-lead, visita-tecnica, proposta, pos-venda, marketing, regras-do-negocio.
 - `.claude/commands/`: `/lead`, `/post`, `/semana`, `/proxima-fase`, `/nova-automacao`.
-- `docs/usar-claude.md`: como usar tudo isso no Claude Code ou no claude.ai (Projeto com instruções prontas).
-Se a ordem de `docs/prompts-fases.md` e a lista abaixo discordarem, vale `docs/prompts-fases.md`.
+- `docs/claude/usar-claude.md`: como usar tudo isso no Claude Code ou no claude.ai (Projeto com instruções prontas).
+Se a ordem de `docs/claude/prompts-fases.md` e a lista abaixo discordarem, vale `docs/claude/prompts-fases.md`.
 
 ## Fases (uma por vez)
 **Mínimo usável = Fases 1, 2, 3, 4 e 6.** As outras são opcionais e só começam quando eu pedir. No plano inicial, dê uma estimativa de horas minhas e suas para cada fase.
@@ -107,7 +107,7 @@ Se a ordem de `docs/prompts-fases.md` e a lista abaixo discordarem, vale `docs/p
 5. **Ficha de medição** com fotos no Drive (opcional). *Pronto quando:* uma visita fictícia feita no celular gera ficha completa com as lacunas apontadas.
 6. **Proposta e termo de aceite em PDF.** *Pronto quando:* um lead de exemplo gera proposta bilíngue coerente com a calculadora (usando a ficha se existir), com os avisos fixos, e o lead muda para "proposta enviada".
 7. **Financeiro, cronômetro e Painel** (opcional). *Pronto quando:* 2 projetos fictícios fecham com orçado × real e indicadores corretos.
-8. **Ponte com o Claude** (opcional): formato JSON documentado em `docs/formato-json.md`, "Copiar para o Claude", "Importar do Claude" com validação e prévia antes de salvar, e as skills:
+8. **Ponte com o Claude** (opcional): formato JSON documentado em `docs/sistema/formato-json.md`, "Copiar para o Claude", "Importar do Claude" com validação e prévia antes de salvar, e as skills:
    - `qualificar-lead`: lê a mensagem colada (EN/PT), classifica, lista o que falta, dá faixa de preço pela tabela e escreve a 1ª resposta; devolve o JSON do lead para importar.
    - `visita-tecnica`: organiza notas ou ditado em ficha; devolve JSON da ficha.
    - `proposta`: melhora escopo e exclusões a partir da ficha, sem mudar preços.
