@@ -1,6 +1,6 @@
 # Valores recomendados para as pendências (17/12/2026)
 
-Pesquisa feita em 17/12/2026 a pedido do Lp. Tudo continua **estimativa** até o Lp marcar "Confirmei" na tela.
+Pesquisa feita em 17/12/2026 a pedido do Lp. **Aplicado no sistema em 18/12/2026** (o Lp escolheu "aplicar todos"): material de G1/G2/G3/C1, texto da revisão de 1 ano e receita por hora sem deslocamento. Tudo continua **estimativa** até o Lp marcar "Confirmei" na tela.
 Os preços de loja são **sem imposto**; os valores recomendados de chapa já somam o sales tax de 6,5%.
 
 ## 1. Números base da Calculadora
@@ -45,7 +45,7 @@ Os outros itens (prateleiras, estante P2) usam pinho/caibro e ficam como estão 
 | Gmail do negócio | **Criar um Gmail novo só do negócio**, com nome tipo `wongcabinets.orlando@gmail.com` (ou o que estiver livre) | Separa cliente do pessoal e é a conta dona da planilha e do app. Você cria (a senha nunca passa pelo chat). |
 | Bairro de base | **Seu CEP (ZIP) de casa** | O sistema só precisa do ZIP para medir o raio; não precisa do endereço. |
 | Dias e horários (8 h/semana) | **Sábado 8h–14h** (visitas e serviços, 6 h) + **terça e quinta 19h–20h** (responder leads, orçamentos, compras) | Cliente de casa prefere sábado; as noites curtas mantêm a meta de responder lead em menos de 4 h. |
-| Folga da faixa rápida | **20% (manter)** | Ex.: G3 de $1.180 vira "entre $1.180 e $1.420": cobre o que muda na medição. |
+| Folga da faixa rápida | **20% (manter)** | Ex.: G3 de $1.275 vira "entre $1.275 e $1.530": cobre o que muda na medição. |
 | Opções Básica / Premium | **−20% / +30% (manter)** | Padrão "bom, melhor, ótimo": a do meio vira a mais escolhida. |
 | Texto "checar o uso" (30 dias) | **Aprovar como está** | Curto, pergunta e oferece outro cômodo sem pressão. |
 | Texto "revisão de 1 ano" | **Aprovar com 1 ajuste:** "a quick **free** check" / "uma revisão rápida **sem custo**" | Sem dizer que é grátis, o cliente pode achar que é cobrança. |

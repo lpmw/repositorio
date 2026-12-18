@@ -40,7 +40,7 @@ Pronto quando: testes novos passam e a página de teste aceita 1.180 como $1.180
 ```
 Fase 2 (Calculadora). Leia a seção 3 e 4 do docs/negocio/plano-negocio.md e o seed.
 - app/lib/preco.js, funções puras: precoItem(codigo, qtd, medidas, regras, precos), deslocamento(milhas, regras), totalVisita(itens, milhas, regras, precos) aplicando minimo_visita por visita (não por item), arredondar para cima a múltiplo de $5 por item, preço fixo de S1 e S5, regras de medida de G (acima de 36" = 2 módulos) e C (acima de 6 ft soma C+ por ft; acima de 10 ft = projeto especial), alerta_valor_contrato.
-- Testes reproduzindo a tabela 4.1 e 4.2 inteira (P1 $185, P2 $590, G3 $1.180, C1 $1.210 etc.) e casos: 0 milhas, 22 milhas, 31 milhas (fora do raio), quantidade 0.
+- Testes reproduzindo a tabela 4.1 e 4.2 inteira (P1 $185, P2 $590, G3 $1.275, C1 $1.200 etc.; valores de 18/12) e casos: 0 milhas, 22 milhas, 31 milhas (fora do raio), quantidade 0.
 - Tela Calculadora em Mais: escolher código, medidas, milhas; mostra materiais, horas, custo, preço, margem, receita/h, mínimo e deslocamento com a conta aberta; marca "estimativa".
 - Botão "Copiar preço para WhatsApp" com texto EN/PT (modelo 1ª resposta da seção 6).
 Pronto quando: os testes batem com a tabela do plano e a página de teste mostra os mesmos números.
@@ -89,7 +89,7 @@ Pronto quando: um lead de exemplo gera proposta com os mesmos valores da Calcula
 
 ## Ordem 7 · Fase 7 · Financeiro e Painel
 ```
-Fase 7. Despesa com foto do recibo; cronômetro por projeto (iniciar/pausar/encerrar, deslocamento separado, continua certo se eu fechar o app); orçado × real; separação 25/10/15/50 sobre lucro bruto (recebido − material − deslocamento). Painel com os 6 indicadores da seção 8 (receita por hora sem o deslocamento no numerador, se eu tiver aprovado), funil com conversão, receita por mês, filtro de período, gráficos em SVG próprio, botão "Copiar para o Claude" (JSON painel, para /semana). app/lib/indicadores.js com testes.
+Fase 7. Despesa com foto do recibo; cronômetro por projeto (iniciar/pausar/encerrar, deslocamento separado, continua certo se eu fechar o app); orçado × real; separação 25/10/15/50 sobre lucro bruto (recebido − material − deslocamento). Painel com os 6 indicadores da seção 8 (receita por hora sem o deslocamento no numerador: aprovado em 18/12), funil com conversão, receita por mês, filtro de período, gráficos em SVG próprio, botão "Copiar para o Claude" (JSON painel, para /semana). app/lib/indicadores.js com testes.
 Pronto quando: 2 projetos fictícios fecham com orçado × real e indicadores corretos.
 ```
 

@@ -15,7 +15,7 @@ test('editar um preço grava no arquivo (o "pronto quando" da Fase 1)', () => {
   const { app, arquivo } = appDeTeste();
   const r = app.salvarPreco('G3', 'materiais', '325,50');
   assert.strictEqual(r.ok, true);
-  assert.strictEqual(r.anterior, 310);
+  assert.strictEqual(r.anterior, 380);
   const g3 = lerArquivo(arquivo)['Preços'].find(p => p.codigo === 'G3');
   assert.strictEqual(g3.materiais, 325.5);
   assert.ok(g3.atualizado_em);

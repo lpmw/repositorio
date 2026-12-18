@@ -14,10 +14,10 @@
   {"codigo":"P1-48","nome":"Prateleira flutuante 48\"×10\"×1,5\"","categoria":"Prateleira","materiais":55,"horas":2.25,"taxa":"taxa_hora_e0_e1","preco_fixo":null,"estimativa":true,"fonte":"[E] loja a confirmar"},
   {"codigo":"P2","nome":"Estante de garagem 8 ft × 24\" × 4 níveis","categoria":"Prateleira","materiais":190,"horas":5,"taxa":"taxa_hora_e0_e1","preco_fixo":null,"estimativa":true,"fonte":"[E] loja a confirmar"},
   {"codigo":"P3","nome":"Par de prateleiras 48\" com mão-francesa","categoria":"Prateleira","materiais":45,"horas":1.5,"taxa":"taxa_hora_e0_e1","preco_fixo":null,"estimativa":true,"fonte":"[E] loja a confirmar"},
-  {"codigo":"G1","nome":"Armário de garagem base 36\"×24\"×34\", 2 portas","categoria":"Garagem","materiais":210,"horas":7,"taxa":"taxa_hora_e2","preco_fixo":null,"estimativa":true,"fonte":"[E] loja a confirmar"},
-  {"codigo":"G2","nome":"Armário de garagem suspenso 36\"×12\"×30\", 2 portas","categoria":"Garagem","materiais":130,"horas":5,"taxa":"taxa_hora_e2","preco_fixo":null,"estimativa":true,"fonte":"[E] loja a confirmar"},
-  {"codigo":"G3","nome":"Armário de garagem alto 36\"×24\"×84\", 2 portas","categoria":"Garagem","materiais":310,"horas":10,"taxa":"taxa_hora_e2","preco_fixo":null,"estimativa":true,"fonte":"[E] loja a confirmar"},
-  {"codigo":"C1","nome":"Closet reach-in 6 ft em melamina branca","categoria":"Closet","materiais":280,"horas":11,"taxa":"taxa_hora_e2","preco_fixo":null,"estimativa":true,"fonte":"[E] loja a confirmar"},
+  {"codigo":"G1","nome":"Armário de garagem base 36\"×24\"×34\", 2 portas","categoria":"Garagem","materiais":250,"horas":7,"taxa":"taxa_hora_e2","preco_fixo":null,"estimativa":true,"fonte":"[R3] chapas Home Depot 13/12/2026 com imposto (recomendacoes.md)"},
+  {"codigo":"G2","nome":"Armário de garagem suspenso 36\"×12\"×30\", 2 portas","categoria":"Garagem","materiais":180,"horas":5,"taxa":"taxa_hora_e2","preco_fixo":null,"estimativa":true,"fonte":"[R3] chapas Home Depot 13/12/2026 com imposto (recomendacoes.md)"},
+  {"codigo":"G3","nome":"Armário de garagem alto 36\"×24\"×84\", 2 portas","categoria":"Garagem","materiais":380,"horas":10,"taxa":"taxa_hora_e2","preco_fixo":null,"estimativa":true,"fonte":"[R3] chapas Home Depot 13/12/2026 com imposto (recomendacoes.md)"},
+  {"codigo":"C1","nome":"Closet reach-in 6 ft em melamina branca","categoria":"Closet","materiais":270,"horas":11,"taxa":"taxa_hora_e2","preco_fixo":null,"estimativa":true,"fonte":"[R3] chapas Home Depot 13/12/2026 com imposto (recomendacoes.md)"},
   {"codigo":"C+FT","nome":"Cada ft a mais de closet","categoria":"Closet","materiais":40,"horas":1.5,"taxa":"taxa_hora_e2","preco_fixo":null,"estimativa":true,"fonte":"[E]"},
   {"codigo":"C+GAV","nome":"Gaveta extra (corrediça telescópica)","categoria":"Closet","materiais":35,"horas":1.25,"taxa":"taxa_hora_e2","preco_fixo":null,"estimativa":true,"fonte":"[E]"}
 ]

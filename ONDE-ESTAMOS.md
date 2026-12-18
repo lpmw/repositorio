@@ -1,6 +1,6 @@
 # Onde estamos · Wong Cabinets & Closets
 
-Atualizado em 17/12/2026. Uma página só: leia esta antes de qualquer outra.
+Atualizado em 18/12/2026. Uma página só: leia esta antes de qualquer outra.
 
 ## Agora
 - **Versão oficial:** o branch `master` (a versão final de 13/12 foi juntada em 17/12). 84 testes passando.
@@ -26,13 +26,9 @@ Pesquisa e fontes: `docs/negocio/recomendacoes.md` (17/12).
 
 | Bloqueia | O que | Recomendado |
 |---|---|---|
-| Calculadora | Números base | Manter todos: $65/h (S e P), $75/h (G e C), visita mínima $125, 15 mi grátis, $1,45/mi extra (IRS 72,5¢ confirmado), raio 30 mi, consumíveis 10%, margem 25% |
-| Calculadora | Preço das chapas (com imposto) | 3/4" bétula **$85** (era $65) · melamina 3/4" **$52** (era $55) · 1/4" **$45** (era $35). Material: G3 $380, G1 $250, G2 $180, C1 $270 |
-| Painel | Deslocamento na receita por hora | Tirar |
+| Calculadora | Conferir chapas na loja | Na próxima compra, ver se 3/4" bétula dá ~$85 e melamina ~$52 (com imposto) e marcar "Confirmei" na tela |
 | Google | Gmail do negócio | Criar um Gmail só do negócio (ex.: wongcabinets.orlando@gmail.com, se livre) |
 | CRM | Base e horários | Seu ZIP de casa · sábado 8h–14h + terça e quinta 19h–20h |
-| Ferramentas | Faixa e opções | Manter 20%, −20% e +30% |
-| Ferramentas | Textos de pós-venda | Aprovar; na revisão de 1 ano dizer "sem custo / free" |
 | Mais tarde | Link de avaliação do Google | Quando criar o perfil do negócio |
 
 ## Decisões já tomadas
@@ -42,6 +38,7 @@ Pesquisa e fontes: `docs/negocio/recomendacoes.md` (17/12).
 - Visual novo (cores da marca, modo escuro automático) e Ferramentas extras (faixa rápida, 3 opções, pós-venda, rota do dia, cópia de segurança).
 - Ordem das fases da revisão de 13/12 (CRM dividido em 4a e 4b, ponte com o Claude antecipada).
 - Publicar no Google pelo Controle Remoto no PC do Lp (ele só faz o login do Google; 17/12).
+- 18/12: valores recomendados aplicados no sistema (continuam "estimativa" até você marcar Confirmei): números base mantidos; chapas com imposto 3/4" $85, melamina $52, 1/4" $45; material G1 $250, G2 $180, G3 $380, C1 $270 (preços: G1 $870, G2 $625, G3 $1.275, C1 $1.200); receita por hora sem o deslocamento; faixa 20% e opções −20%/+30% mantidas; revisão de 1 ano "sem custo".
 - **Tudo privado por padrão:** repositório, páginas de teste e documentos.
 
 ## Onde fica cada coisa
