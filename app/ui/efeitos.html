@@ -1,0 +1,32 @@
+<script>
+/* Efeitos visuais: onda redonda no toque e entrada suave ao trocar de tela. Só aparência. */
+(function () {
+  var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (calmo) return;
+
+  document.addEventListener('pointerdown', function (e) {
+    var alvo = e.target.closest('.item, .botao, .nav-botao, .aba, .aviso button');
+    if (!alvo || alvo.disabled) return;
+    var r = alvo.getBoundingClientRect();
+    var tam = Math.max(r.width, r.height) * 2.2;
+    var o = document.createElement('span');
+    o.className = 'onda';
+    o.style.width = o.style.height = tam + 'px';
+    o.style.left = (e.clientX - r.left - tam / 2) + 'px';
+    o.style.top = (e.clientY - r.top - tam / 2) + 'px';
+    alvo.appendChild(o);
+    setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); }, 650);
+  }, { passive: true });
+
+  var conteudo = document.getElementById('conteudo');
+  var tempo = null;
+  function entrar() {
+    conteudo.classList.remove('entrando'); void conteudo.offsetWidth; conteudo.classList.add('entrando');
+    clearTimeout(tempo); tempo = setTimeout(function () { conteudo.classList.remove('entrando'); }, 1200);
+  }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('.nav-botao, [data-ir]')) entrar();
+  }, true);
+  entrar();
+})();
+</script>
