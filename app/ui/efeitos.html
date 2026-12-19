@@ -1,6 +1,14 @@
 <script>
 /* Efeitos visuais: onda redonda no toque e entrada suave ao trocar de tela. Só aparência. */
 (function () {
+  /* Título da tela no topo (no PC o h1 da tela some e aparece lá em cima). */
+  var titulo = document.getElementById('topo-titulo');
+  var conteudoTitulo = document.getElementById('conteudo');
+  if (titulo && window.MutationObserver) new MutationObserver(function () {
+    var h1 = conteudoTitulo.querySelector('h1');
+    titulo.textContent = h1 ? h1.textContent : '';
+  }).observe(conteudoTitulo, { childList: true });
+
   var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (calmo) return;
 
